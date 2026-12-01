@@ -9,6 +9,8 @@ description: Use this guide to start using the Mailchimp Transactional API to se
 
 ## At a glance
 
+Mailchimp Transactional, formerly known as Mandrill, is Mailchimp's API for sending transactional emails: one-to-one messages triggered by something a user does, like a password reset, an order confirmation, or a shipping notification. It's a separate product from the [Marketing API](/marketing), which handles bulk campaigns sent to an audience. You'll still see the Mandrill name in a few places, including the `mandrillapp.com` API host used below.
+
 This guide will give you everything you need to start using the Mailchimp Transactional API to send fast, personalized transactional emails. We’ll cover creating a Mailchimp Transactional account, generating your API key, installing the client library for your preferred language, and making your first call to the Transactional API. 
 
 <Note>
@@ -40,7 +42,9 @@ To install the client library for your preferred language:
 
 <CodeBlocks>
 ```bash title="cURL"
-# No client installation necessary; just using curl
+# cURL comes preinstalled on most macOS, Linux, and Windows systems,
+# so there's no client library to install. Check that it's available:
+curl --version
 ```
 
 ```javascript title="Node"
@@ -108,7 +112,7 @@ run();
 require 'MailchimpTransactional'
 
 begin
-  client = MailchimpTransactional::Client.new(ENV[‘YOUR_API_KEY’])
+  client = MailchimpTransactional::Client.new('YOUR_API_KEY')
   result = client.users.ping() # => 'PONG!'
   p result
 rescue MailchimpTransactional::ApiError => e
