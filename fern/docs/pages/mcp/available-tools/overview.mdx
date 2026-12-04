@@ -16,9 +16,9 @@ The server organizes its tools in two catalogs:
   the product overview.
 - **[Full catalog](/mcp/available-tools/full-catalog).** Every other Marketing
   API operation the server serves, grouped by family. Available on request:
-  the AI tool searches the catalog with `core_list_capabilities` and runs the
-  matching tool with `core_call`. You don't need to know a tool's name; ask
-  for what you want.
+  the AI tool searches the catalog with `full_list_capabilities` and runs the
+  matching tool with `core_call`. `core_call` needs the same permission as the
+  tool it runs. You don't need to know a tool's name; ask for what you want.
 
 A tool is available only if you've granted its permission group and your
 Mailchimp role allows it.
