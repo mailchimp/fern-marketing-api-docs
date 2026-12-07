@@ -4,18 +4,19 @@ description: Decide what each connected AI tool can read, write, and send, and h
 ---
 
 You decide what each connected AI tool can read, write, and send. Permissions
-are set at sign-in and are always capped by your own Mailchimp user role.
+are set when you connect an AI tool and are always capped by your own
+Mailchimp user role.
 
 ## The three permission groups
 
 Every connection has three permission groups. You set them on the permissions
-screen at sign-in.
+screen when you connect an AI tool.
 
 | Permission | Default | What it allows |
 |---|---|---|
 | Read | On | Read audiences, contacts, segments, campaigns, reports, templates, and store data. |
 | Write | Off | Create and edit segments, campaign drafts, content, and audience settings. Every write returns a preview and runs only after you confirm in the chat. |
-| Send | Off | Send a test email and schedule a campaign for a later time. Both preview and confirm every time. An AI tool can't send a campaign immediately. |
+| Send | Off | Send a test email, schedule a campaign, unschedule a campaign, and pause or resume an RSS campaign. Each one previews and confirms every time. An AI tool can't send a campaign immediately. |
 
 Expand a group on the permissions screen to see the exact data and actions it
 covers. The tools your client sees are filtered to the groups you allow, so a
@@ -26,7 +27,7 @@ read-only connection never shows a write tool.
 A Write or Send tool never changes anything on its first call. It returns a
 preview in the chat that describes the change in plain words:
 
-- For a segment, the conditions and how many contacts match.
+- For a segment, the conditions.
 - For a draft, the subject and audience.
 - For a scheduled campaign, the campaign and the time it goes out.
 
@@ -35,12 +36,12 @@ preview, so a changed request produces a new preview.
 
 Test sends and scheduling confirm every time. No setting skips the preview.
 
-## Your Mailchimp role sets the ceiling
+## Your user role limits what an AI tool can do
 
 An AI tool acts as you, with the same limits your
 [user level](https://mailchimp.com/help/manage-user-levels-in-your-account/)
-has in Mailchimp. A Viewer gets read access only, whatever was granted at
-sign-in. Account billing and user management aren't available to AI tools at
+has in Mailchimp. A Viewer gets read access only, whatever was granted when
+you connected. Account billing and user management aren't available to AI tools at
 any level.
 
 ## Manage and revoke connections

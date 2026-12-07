@@ -43,8 +43,8 @@ can disconnect at any time.
 ## How tools are organized
 
 When an AI tool connects, it loads the core catalog: the tools for the four
-jobs above. The rest of the Mailchimp Marketing API is in the full catalog,
-which the AI tool searches and calls on request.
+jobs above. Everything else the server can do is in the full catalog, which
+the AI tool searches and calls on request.
 
 You ask for what you want in plain words, and the right tool is found either
 way. Both catalogs use the same permissions and the same preview-and-confirm
@@ -55,8 +55,9 @@ rule for writes.
 You need three things to use the server:
 
 - A Mailchimp account on any plan. The MCP server is free to use.
-- An MCP client that supports remote servers over Streamable HTTP and OAuth
-  sign-in. The client must send the server URL as the OAuth resource.
+- An AI tool that supports remote MCP servers.
+  [Connect to the server](/mcp/guides/connect) lists the technical
+  requirements.
 - An e-commerce store connected to Mailchimp, if you want store and sales
   data.
 
