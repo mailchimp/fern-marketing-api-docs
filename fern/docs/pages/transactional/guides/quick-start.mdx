@@ -28,6 +28,8 @@ To generate one: 
 1. Navigate to the [**Settings**](https://mandrillapp.com/settings) of your Mailchimp Transactional account and look for the **API Keys** section
 2. Click **Create New Key** and give it a description.  Copy the generated key immediately and store it in a secure location. You won’t be able to see or copy the key once you finish generating it.
 
+To test your key, follow the steps in [Make your first API call](#make-your-first-api-call) below.
+
 <Note>
 **Note**: It’s important to remember that your Mailchimp Transactional API key provides full account access, so you should keep it secure, as you would a password.
 </Note>
@@ -36,13 +38,11 @@ To generate one: 
 
 You can make calls to the Transactional API with whichever method you usually use to make HTTP requests, but Mailchimp offers [client libraries](/tools) that make interacting with the API even simpler. 
 
+cURL needs no installation. You only need `curl` available in your terminal, so if you're using cURL, skip ahead to [Make your first API call](#make-your-first-api-call).
+
 To install the client library for your preferred language: 
 
 <CodeBlocks>
-```bash title="cURL"
-# No client installation necessary; just using curl
-```
-
 ```javascript title="Node"
 yarn add @mailchimp/mailchimp_transactional
 # OR
@@ -57,7 +57,7 @@ composer require mailchimp/transactional
 # command line
 gem install MailchimpTransactional
 # or in your projects Gemfile...
-gem ‘MailchimpTransactional’, ‘~> 1.0.6’
+gem 'MailchimpTransactional', '~> 1.0.6'
 ```
 
 ```python title="Python"
@@ -108,7 +108,7 @@ run();
 require 'MailchimpTransactional'
 
 begin
-  client = MailchimpTransactional::Client.new(ENV[‘YOUR_API_KEY’])
+  client = MailchimpTransactional::Client.new(ENV['YOUR_API_KEY'])
   result = client.users.ping() # => 'PONG!'
   p result
 rescue MailchimpTransactional::ApiError => e
