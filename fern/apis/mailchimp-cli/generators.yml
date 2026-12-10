@@ -19,7 +19,7 @@ groups:
   cli:
     generators:
       - name: fern-cli-generator
-        version: 0.38.11
+        version: 0.69.0
         ir-version: v67
         smart-casing: true
         config:
@@ -33,7 +33,7 @@ groups:
   local-cli:
     generators:
       - name: fern-cli-generator
-        version: 0.38.11
+        version: 0.69.0
         ir-version: v67
         smart-casing: true
         config:
