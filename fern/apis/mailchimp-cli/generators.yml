@@ -19,12 +19,15 @@ groups:
   cli:
     generators:
       - name: fern-cli-generator
-        version: 0.38.11
+        version: 0.69.0
         ir-version: v67
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         config:
           binaryName: mcapi
           packageIdentity:
+            license: Apache-2.0
             repository: https://github.com/mailchimp/mailchimp-marketing-cli
             homepage: https://github.com/mailchimp/mailchimp-marketing-cli
         github:
@@ -33,9 +36,11 @@ groups:
   local-cli:
     generators:
       - name: fern-cli-generator
-        version: 0.38.11
+        version: 0.69.0
         ir-version: v67
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         config:
           binaryName: mcapi
         output:
