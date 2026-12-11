@@ -15,6 +15,11 @@ import pathlib
 import re
 import sys
 
+# Agent Skills discovery schema v2. The `skills` CLI only accepts this format when
+# `$schema` matches exactly and every entry has `type`, `url` and a sha256 `digest`;
+# anything else is parsed as the legacy v1 format and rejected.
+SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+
 SKILLS_DIR = pathlib.Path(__file__).resolve().parent.parent / "fern/.well-known/agent-skills"
 
 
@@ -41,6 +46,7 @@ def main():
             sys.exit(f"{skill_md}: name '{meta['name']}' != directory '{directory}'")
         skills.append({
             "name": meta["name"],
+            "type": "skill-md",
             "description": meta["description"],
             "url": f"/.well-known/agent-skills/{directory}/SKILL.md",
             "digest": "sha256:" + hashlib.sha256(raw).hexdigest(),
@@ -50,7 +56,7 @@ def main():
         sys.exit(f"No SKILL.md files found under {SKILLS_DIR}")
 
     out = SKILLS_DIR / "index.json"
-    out.write_text(json.dumps({"version": "0.2.0", "skills": skills}, indent=2) + "\n")
+    out.write_text(json.dumps({"$schema": SCHEMA, "skills": skills}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {out} ({len(skills)} skill{'s' if len(skills) != 1 else ''})")
     for s in skills:
         print(f"  {s['name']}  {s['digest']}")
