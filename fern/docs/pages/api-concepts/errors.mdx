@@ -45,25 +45,182 @@ Set-Cookie: _AVESTA_ENVIRONMENT=prod; path=/
 
 4xx status codes suggest a bad request. If you receive a 4xx response, the error glossary below offers more context to help you troubleshoot. 
 
-5xx status codes suggest a problem on Mailchimp’s end. If you receive a 5xx error, we recommend checking [@MailchimpStatus](https://twitter.com/mailchimpstatus) on Twitter to see if we are experiencing any system-wide issues. 
+5xx status codes suggest a problem on Mailchimp’s end. If you receive a 5xx error, we recommend checking [status.mailchimp.com](https://status.mailchimp.com/) to see if we are experiencing any system-wide issues.
 
 If you receive an HTTP 502 error with an HTML body, your request may have timed out and been closed by our CDN. Contact support for help resolving.
 
-To test error handling, you can trigger errors yourself by sending an `X-Trigger-Error` header with the name of the error. For example, sending a value of `APIKeyMissing` in the `X-Trigger-Error` header will trigger a 401 error. 
-
 ## Error glossary
 
-****
+Errors are grouped by HTTP status code. Where a status code covers more than one error, each error is listed with its `title` and `detail` in bold, followed by its cause and what to do about it.
 
-| Error | Description |
-| --- | --- |
-| 400 | There are several different error titles returned for 400 errors, which will return an explanation in the “detail” field. Some of the most notable include:  **Bad Request  **This is the generic error type for not being able to process the request, and will generally contain an explanation in the message. **Invalid Resource **The submitted POST body failed our input validation. This error may include an additional “errors” property, with a list of the validation issues. **Invalid Action: The action requested was not valid for this resource. **Returned when you try to access an action on a resource that doesn’t support that action. **JSON Parse Exception** The JSON sent in the request body is not valid JSON. |
-| 401 | **API Key Invalid **The API key is either invalid or disabled; there will be more information in the “detail”. For help authenticating with the Marketing API, see the [Quick Start](/marketing/build/get-started/generate-your-api-key) guide. |
-| 403 | **Forbidden **Either the user who created the API key no longer has access to the account, or their [user level](https://mailchimp.com/help/manage-user-levels-in-your-account/) doesn’t allow access to the endpoint; there will be more information in the “detail”. For user levels, the role of the API key is returned from the [Root endpoint](/marketing/api/root/list). Note that a user’s level can change, changing the access of the API key as well. **User Disabled: This account has been deactivated. **The Mailchimp account is deactivated. Contact [support](https://mailchimp.com/help/mailchimp-support-options/) if you need more help. **Authorization Failure: User does not have access to the requested operation **Your account’s pricing plan may not permit access to a feature; upgrading the account’s plan may fix these errors. |
-| 404 | **Resource Not Found: The requested resource could not be found. **Either no object exists with the ID provided in the path, or the path is incorrect. |
-| 405 | **Method Not Allowed **This error is usually due to the endpoint not supporting the request’s HTTP method; find out which methods are allowed for each resource in the [API Reference](/marketing/api). It also might be returned due to restrictions on the action because of the state of the resource—for example, campaigns that are currently sending cannot be deleted. The restriction will be provided in the “detail”. |
-| 414 | **Resource Nesting Too Deep: The sub-resource requested is nested too deeply. **Occurs when a URL has too many path segments or is malformed. |
-| 422 | **InvalidMethodOverride: You can only use the X-HTTP-Method-Override header with the POST method. **The Marketing API only permits method override with POST; read about the X-HTTP-Method-Override in our [HTTP Method documentation](/marketing/api-concepts/methods-and-parameters/#http-methods). |
-| 426 | **Your request was made with the HTTP protocol. Please make your request via HTTPS rather than HTTP.** The Marketing API requires requests be made with TLS 1.2 or higher. Please try your request again. Note that the response code currently is returned as a `426 Unknown` but is intended to be `426 Upgrade required`. |
-| 429 | **TooManyRequests: You have exceeded the limit of 10 simultaneous connections. **The Marketing API sets a limit of 10 simultaneously processing requests per user. Additional requests over the limit receive a 429 response. Note that: The limit is per user, and not per API key or per client.The length of time it takes a request to run will affect how many requests you can make in a given time period.Requests may time out for you, but still be running on our backend, reducing the available connections. **TooManyRequests: You have more than 500 pending webhooks. Please wait for some to complete before adding any more batches. **The Marketing API sets a limit of 500 pending batch webhook events per user. Batch API requests that are submitted while there are still outstanding batch webhook events will receive a 429 response. Note that: For every batch operation that is completed, one batch webhook event is created for every batch webhook on the account. You can see your configured batch webhooks by using the [Batch Webhook](/marketing/api/batch-webhooks/list) endpoint.This error type will only be returned when creating new batch operations, using the [Start Batch Operation](/marketing/api/batches/create) endpoint. |
-| 500 | **InternalServerError: A deep, internal error has occurred during the processing of your request. Please contact support. **This error lets you know our servers have experienced an unexpected problem. We automatically monitor for this type of error internally. Check [@Mailchimp Status](https://twitter.com/mailchimpstatus) for any active incidents, or reach out to support if your issue persists outside of an incident. |
+### 400 Bad Request
+
+There are several different error titles returned for 400 errors, which will return an explanation in the `detail` field. Some of the most notable include:
+
+<dl>
+<dt>Bad Request.</dt>
+<dd>
+
+This is the generic error type for not being able to process the request, and will generally contain an explanation in the message.
+
+</dd>
+<dt>Invalid Resource.</dt>
+<dd>
+
+The submitted POST body failed our input validation. This error may include an additional `errors` property, with a list of the validation issues.
+
+</dd>
+<dt>Invalid Action: The action requested was not valid for this resource.</dt>
+<dd>
+
+Returned when you try to access an action on a resource that doesn’t support that action.
+
+</dd>
+<dt>JSON Parse Exception.</dt>
+<dd>
+
+The JSON sent in the request body is not valid JSON.
+
+</dd>
+</dl>
+
+### 401 Unauthorized
+
+<dl>
+<dt>API Key Invalid.</dt>
+<dd>
+
+The API key is either invalid or disabled; there will be more information in the `detail`. For help authenticating with the Marketing API, see the [Quick Start](/marketing/build/get-started/generate-your-api-key) guide.
+
+</dd>
+</dl>
+
+### 403 Forbidden
+
+<dl>
+<dt>Forbidden.</dt>
+<dd>
+
+Either the user who created the API key no longer has access to the account, or their [user level](https://mailchimp.com/help/manage-user-levels-in-your-account/) doesn’t allow access to the endpoint; there will be more information in the `detail`. For user levels, the role of the API key is returned from the [Root endpoint](/marketing/api/root/list). Note that a user’s level can change, changing the access of the API key as well.
+
+</dd>
+<dt>User Disabled: This account has been deactivated.</dt>
+<dd>
+
+The Mailchimp account is deactivated. Contact [support](https://mailchimp.com/help/mailchimp-support-options/) if you need more help.
+
+</dd>
+<dt>Authorization Failure: User does not have access to the requested operation.</dt>
+<dd>
+
+Your account’s pricing plan may not permit access to a feature; upgrading the account’s plan may fix these errors.
+
+</dd>
+</dl>
+
+### 404 Not Found
+
+<dl>
+<dt>Resource Not Found: The requested resource could not be found.</dt>
+<dd>
+
+Either no object exists with the ID provided in the path, or the path is incorrect.
+
+</dd>
+</dl>
+
+### 405 Method Not Allowed
+
+<dl>
+<dt>Method Not Allowed.</dt>
+<dd>
+
+This error is usually due to the endpoint not supporting the request’s HTTP method; find out which methods are allowed for each resource in the [API Reference](/marketing/api). It also might be returned due to restrictions on the action because of the state of the resource—for example, campaigns that are currently sending cannot be deleted. The restriction will be provided in the `detail`.
+
+</dd>
+</dl>
+
+### 413 Payload Too Large
+
+<dl>
+<dt>Payload Too Large: The request body exceeds this route's 16777216-byte ceiling.</dt>
+<dd>
+
+The request body is larger than 16 MB (16,777,216 bytes). The `detail` field states the limit in bytes.
+
+Sending the same request again returns the same error, so reduce the size of the request body before you retry. For requests to the [Start Batch Operation](/marketing/api/batches/create) endpoint, split the `operations` array across multiple batch requests so that each request body is under 16 MB. See [Request size](/marketing/api-concepts/rate-limits-and-timeouts/#request-size) for more on the limit.
+
+</dd>
+</dl>
+
+### 414 URI Too Long
+
+<dl>
+<dt>Resource Nesting Too Deep: The sub-resource requested is nested too deeply.</dt>
+<dd>
+
+Occurs when a URL has too many path segments or is malformed.
+
+</dd>
+</dl>
+
+### 422 Unprocessable Entity
+
+<dl>
+<dt>InvalidMethodOverride: You can only use the X-HTTP-Method-Override header with the POST method.</dt>
+<dd>
+
+The Marketing API only permits method override with POST; read about the `X-HTTP-Method-Override` header in our [HTTP Method documentation](/marketing/api-concepts/methods-and-parameters/#http-methods).
+
+</dd>
+</dl>
+
+### 426 Upgrade Required
+
+<dl>
+<dt>Your request was made with the HTTP protocol. Please make your request via HTTPS rather than HTTP.</dt>
+<dd>
+
+The Marketing API requires requests be made with TLS 1.2 or higher. Please try your request again. Note that the response code currently is returned as a `426 Unknown` but is intended to be `426 Upgrade required`.
+
+</dd>
+</dl>
+
+### 429 Too Many Requests
+
+<dl>
+<dt>TooManyRequests: You have exceeded the limit of 10 simultaneous connections.</dt>
+<dd>
+
+The Marketing API sets a limit of 10 simultaneously processing requests per user. Additional requests over the limit receive a 429 response. Note that:
+
+<ul>
+<li>The limit is per user, and not per API key or per client.</li>
+<li>The length of time it takes a request to run will affect how many requests you can make in a given time period.</li>
+<li>Requests may time out for you, but still be running on our backend, reducing the available connections.</li>
+</ul>
+
+</dd>
+<dt>TooManyRequests: You have more than 500 pending webhooks. Please wait for some to complete before adding any more batches.</dt>
+<dd>
+
+The Marketing API sets a limit of 500 pending batch webhook events per user. Batch API requests that are submitted while there are still outstanding batch webhook events will receive a 429 response. Note that:
+
+<ul>
+<li>For every batch operation that is completed, one batch webhook event is created for every batch webhook on the account. You can see your configured batch webhooks by using the [Batch Webhook](/marketing/api/batch-webhooks/list) endpoint.</li>
+<li>This error type will only be returned when creating new batch operations, using the [Start Batch Operation](/marketing/api/batches/create) endpoint.</li>
+</ul>
+
+</dd>
+</dl>
+
+### 500 Internal Server Error
+
+<dl>
+<dt>InternalServerError: A deep, internal error has occurred during the processing of your request. Please contact support.</dt>
+<dd>
+
+This error lets you know our servers have experienced an unexpected problem. We automatically monitor for this type of error internally. Check [Mailchimp Status](https://status.mailchimp.com) for any active incidents, or reach out to support if your issue persists outside of an incident.
+
+</dd>
+</dl>

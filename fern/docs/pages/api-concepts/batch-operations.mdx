@@ -411,6 +411,8 @@ The response will look something like this:
 
 Batch requests are limited to 500 pending requests, meaning at any one time, you can have at most 500 batch requests with a status of `pending`. In addition to 500 pending batch requests, we also allow up to 500 pending batch webhook requests before we begin to throttle batch requests. For each batch webhook you have configured, we generate a batch webhook request for each completed batch.
 
+The body of a batch request can be up to 16 MB (16,777,216 bytes). Mailchimp rejects a larger request with a [413 error](/marketing/api-concepts/errors/#error-glossary) and doesn’t create the batch. If your `operations` array approaches this size, split it across multiple batch requests so that each request body is under 16 MB.
+
 A few other things to keep in mind when making a call to the Batch endpoint:
 
 - Operations in a request are not guaranteed to run in order.

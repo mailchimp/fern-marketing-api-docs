@@ -9,60 +9,69 @@ context, but a skill teaches it how to handle those quirks in advance, so it
 writes code like a seasoned Mailchimp integration developer instead of
 discovering the gotchas the hard way.
 
-Each skill is a single set of instructions your agent loads when it recognizes
-you're working on a relevant task. It reads the description, decides the skill
+A skill is a set of instructions your agent loads when it recognizes you're
+working on a relevant task. It reads the skill's description, decides the skill
 applies to what you asked, and pulls in the full instructions before it starts.
-Once installed, a skill stays available in every new conversation, so you are
-not pasting the same guidance in each time.
+Once installed, a skill stays available in every new conversation, so you
+aren't pasting the same guidance in each time.
 
 Mailchimp publishes skills for the parts of the Marketing API where the right
-implementation is not the obvious or intuitive one.
+implementation isn't the obvious or intuitive one.
 
 For the skill format itself, and the agents that support it, see
 [Agent Skills](https://agentskills.io).
 
-## Available skills
-
-| Skill | Use it when |
-|---|---|
-| `set-consent-correctly` | Adding or updating contacts from a signup form, checkout, or CRM sync, and the write has to record what the person chose without overwriting consent they already gave. |
-| `set-up-oauth` | Implementing OAuth 2 to connect other people's Mailchimp accounts: the authorize redirect, the callback and code exchange, and token storage per account. |
-| `subscribe-to-webhooks` | Creating a webhook, verifying delivery signatures, and keeping a handler that survives duplicate deliveries without echoing its own writes back into the audience. |
-| `run-bulk-jobs` | A job is too large for one request, and you need to choose between the bulk endpoints, poll a batch without hitting the connection limit, and tell a partial failure from a success. |
-
-Each skill links to the concept pages behind it, so an agent that needs the
-full mechanism can follow the reference rather than work from the summary.
-
 ## Install them
 
-Point the installer at the docs site and pick what you want from the list it
-shows you:
+Point the installer at the Mailchimp Developer site and pick what you want from
+the list it shows you:
 
 ```bash
 npx skills add https://mailchimp.com/developer
 ```
 
-We recommend installing all skills as a first step whenever you code against the
-Marketing API with an AI agent. Installing a skill is free, and having it
-installed pays off when your agent needs it.
+We recommend installing all of them whenever you code against the Marketing API
+with an AI agent. Installing a skill is free, and having it installed pays off
+when your agent needs it.
 
-Claude Code, Cursor, and the other agents that support the format read them
-from the directory the command writes to.
+The installer writes each skill to the directory your agent loads skills from,
+so Claude Code, Cursor, and the other agents that support the format find them
+there.
 
-Each skill is a single `SKILL.md` file with no bundled scripts or reference
-files, so you can also read one before installing it, or save it straight into
-the directory your agent loads skills from:
+## See what's published
 
-```bash
-curl https://mailchimp.com/developer/.well-known/agent-skills/set-up-oauth/SKILL.md
+The site publishes its skills in the
+[Agent Skills discovery format](https://github.com/cloudflare/agent-skills-discovery-rfc),
+so any client that supports it can find them. The index lists each skill's
+name, description, and download URL, and you can use it to read a skill before
+you install it:
+
 ```
+https://mailchimp.com/developer/.well-known/agent-skills/index.json
+```
+
+## Plugins and more skills
+
+The skills on this site come from the
+[mailchimp/marketplace](https://github.com/mailchimp/marketplace) repository on
+GitHub, which has more than this site publishes:
+
+- Plugins for several coding agents. The Marketing API plugin installs these
+  skills together with the [docs MCP server](/marketing/build/ai-tools/mcp-server).
+- Skills beyond the Marketing API, such as guidance for designing your own
+  RESTful APIs.
+- Install instructions for each agent it supports, and tagged releases you can
+  pin to.
+
+To report a problem with a skill or suggest a new one, open an issue in that
+repository.
 
 ## Related
 
-- [MCP server](/marketing/build/ai-tools/mcp-server) connects an agent to this
-  documentation so it can search these pages. Skills and the MCP server solve
+- [Docs MCP server](/marketing/build/ai-tools/mcp-server) connects an agent to this
+  documentation so it can search these pages. Skills and the docs MCP server solve
   different problems: a skill tells an agent how to call the Marketing API, and
-  the MCP server answers questions about the docs.
+  the docs MCP server answers questions about the docs.
 - [llms.txt](/marketing/build/ai-tools/llms-txt) indexes every page in Markdown
   for agents that read the docs directly.
 - [Authentication](/marketing/api-concepts/authentication) covers the API key

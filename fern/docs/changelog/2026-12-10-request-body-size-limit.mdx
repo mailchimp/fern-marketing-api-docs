@@ -1,0 +1,10 @@
+---
+title: Request body size limit of 16 MB
+tags: ["Marketing API"]
+---
+
+The Marketing API accepts request bodies up to 16 MB (16,777,216 bytes). A request with a larger body returns a `413 Payload Too Large` error, and the API won’t process it.
+
+If you send large requests to the [Batch endpoint](/marketing/api-concepts/batch-operations), split the `operations` array across multiple batch requests so that each request body is under 16 MB. Requests under the limit are unaffected.
+
+For the error response, see the [error glossary](/marketing/api-concepts/errors/#error-glossary). For more on the limit, see [Request size](/marketing/api-concepts/rate-limits-and-timeouts/#request-size).

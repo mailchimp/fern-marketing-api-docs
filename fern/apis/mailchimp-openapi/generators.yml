@@ -31,8 +31,10 @@ groups:
   typescript-sdk:
     generators:
       - name: fernapi/fern-typescript-sdk
-        version: 3.94.2
+        version: 3.110.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: npm
           package-name: "@intuit-mailchimp/mailchimp-marketing"
@@ -41,6 +43,22 @@ groups:
           repository: mailchimp/mailchimp-marketing-typescript-sdk
           mode: pull-request
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           namespaceExport: Mailchimp
           allowCustomFetcher: true
           noSerdeLayer: false
@@ -54,8 +72,10 @@ groups:
   python-sdk:
     generators:
       - name: fernapi/fern-python-sdk
-        version: 5.29.3
+        version: 5.43.2
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: pypi
           package-name: mailchimp-marketing
@@ -63,25 +83,61 @@ groups:
           repository: mailchimp/mailchimp-marketing-python-sdk
           mode: pull-request
         config:
+          license_header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           package_name: mailchimp_marketing
           client_class_name: MailchimpClient
 
   go-sdk:
     generators:
       - name: fernapi/fern-go-sdk
-        version: 1.57.10
+        version: 1.74.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-go-sdk
           mode: pull-request
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           clientName: MailchimpClient
 
   java-sdk:
     generators:
       - name: fernapi/fern-java-sdk
-        version: 4.19.2
+        version: 4.39.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: maven
           coordinate: com.mailchimp:mailchimp-marketing
@@ -89,16 +145,32 @@ groups:
           repository: mailchimp/mailchimp-marketing-java-sdk
           mode: pull-request
         config:
+          license-header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           client-class-name: MailchimpClient
           package-prefix: com.mailchimp.marketing
-          metadata:
-            license: Apache-2.0
 
   csharp-sdk:
     generators:
       - name: fernapi/fern-csharp-sdk
-        version: 2.84.1
+        version: 2.96.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: nuget
           package-name: Mailchimp.Marketing
@@ -106,18 +178,52 @@ groups:
           repository: mailchimp/mailchimp-marketing-csharp-sdk
           mode: pull-request
         config:
+          license-header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           namespace: Mailchimp.Marketing
           client-class-name: MailchimpClient
 
   php-sdk:
     generators:
       - name: fernapi/fern-php-sdk
-        version: 2.22.1
+        version: 2.34.1
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-php-sdk
           mode: pull-request
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           rejectEmptyDateTimeStrings: true
           clientName: MailchimpClient
           packageName: mailchimp/marketing-sdk
@@ -127,8 +233,10 @@ groups:
   ruby-sdk:
     generators:
       - name: fernapi/fern-ruby-sdk
-        version: 1.26.1
+        version: 1.47.1
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: rubygems
           package-name: mailchimp-marketing
@@ -143,29 +251,81 @@ groups:
         # Ruby SDKs. (Filed as an upstream generator bug.)
 
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           respectNullableUnionFields: true
           coerceAliasResponses: true
   swift-sdk:
     generators:
       - name: fernapi/fern-swift-sdk
-        version: 0.36.2
+        version: 0.37.7
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-swift-sdk
           mode: pull-request
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           clientClassName: MailchimpClient
           moduleName: Mailchimp
 
   rust-sdk:
     generators:
       - name: fernapi/fern-rust-sdk
-        version: 0.47.9
+        version: 0.53.9
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-rust-sdk
           mode: pull-request
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           crateName: mailchimp_marketing
           clientClassName: MailchimpClient
           packageLicense: Apache-2.0
@@ -183,8 +343,10 @@ groups:
   typescript-sdk-release:
     generators:
       - name: fernapi/fern-typescript-sdk
-        version: 3.94.2
+        version: 3.110.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: npm
           package-name: "@mailchimp/mailchimp-marketing"
@@ -193,6 +355,22 @@ groups:
           repository: mailchimp/mailchimp-marketing-typescript-sdk
           mode: release
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           namespaceExport: Mailchimp
           allowCustomFetcher: true
           noSerdeLayer: false
@@ -206,8 +384,10 @@ groups:
   python-sdk-release:
     generators:
       - name: fernapi/fern-python-sdk
-        version: 5.29.3
+        version: 5.43.2
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: pypi
           package-name: mailchimp-marketing
@@ -216,25 +396,61 @@ groups:
           repository: mailchimp/mailchimp-marketing-python-sdk
           mode: release
         config:
+          license_header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           package_name: mailchimp_marketing
           client_class_name: MailchimpClient
 
   go-sdk-release:
     generators:
       - name: fernapi/fern-go-sdk
-        version: 1.57.10
+        version: 1.74.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-go-sdk
           mode: release
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           clientName: MailchimpClient
 
   java-sdk-release:
     generators:
       - name: fernapi/fern-java-sdk
-        version: 4.19.2
+        version: 4.39.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: maven
           coordinate: com.mailchimp:mailchimp-marketing
@@ -248,17 +464,33 @@ groups:
           repository: mailchimp/mailchimp-marketing-java-sdk
           mode: release
         config:
+          license-header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           client-class-name: MailchimpClient
           package-prefix: com.mailchimp.marketing
           publish-to: central
-          metadata:
-            license: Apache-2.0
 
   csharp-sdk-release:
     generators:
       - name: fernapi/fern-csharp-sdk
-        version: 2.83.2
+        version: 2.96.0
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: nuget
           package-name: Mailchimp.Marketing
@@ -267,18 +499,52 @@ groups:
           repository: mailchimp/mailchimp-marketing-csharp-sdk
           mode: release
         config:
+          license-header: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           namespace: Mailchimp.Marketing
           client-class-name: MailchimpClient
 
   php-sdk-release:
     generators:
       - name: fernapi/fern-php-sdk
-        version: 2.21.0
+        version: 2.34.1
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-php-sdk
           mode: release
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           rejectEmptyDateTimeStrings: true
           clientName: MailchimpClient
           packageName: mailchimp/marketing-sdk
@@ -286,8 +552,10 @@ groups:
   ruby-sdk-release:
     generators:
       - name: fernapi/fern-ruby-sdk
-        version: 1.25.0
+        version: 1.47.1
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: rubygems
           package-name: mailchimp-marketing
@@ -297,25 +565,61 @@ groups:
           mode: release
 
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           respectNullableUnionFields: true
           coerceAliasResponses: true
   swift-sdk-release:
     generators:
       - name: fernapi/fern-swift-sdk
-        version: 0.36.1
+        version: 0.37.7
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         github:
           repository: mailchimp/mailchimp-marketing-swift-sdk
           mode: release
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           clientClassName: MailchimpClient
           moduleName: Mailchimp
 
   rust-sdk-release:
     generators:
       - name: fernapi/fern-rust-sdk
-        version: 0.46.4
+        version: 0.53.9
         smart-casing: true
+        metadata:
+          license: Apache-2.0
         output:
           location: crates
           package-name: mailchimp_marketing
@@ -324,6 +628,22 @@ groups:
           repository: mailchimp/mailchimp-marketing-rust-sdk
           mode: release
         config:
+          licenseHeader: |
+            Copyright © 2026 Intuit Inc.
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+            SPDX-License-Identifier: Apache-2.0
           crateName: mailchimp_marketing
           clientClassName: MailchimpClient
           packageLicense: Apache-2.0

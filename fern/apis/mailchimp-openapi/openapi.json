@@ -2132,6 +2132,71 @@
                 "readOnly": true,
                 "title": "Segment Text",
                 "type": "string"
+              },
+              "segments": {
+                "description": "The segments the campaign is sent to or excludes.",
+                "properties": {
+                  "excluded": {
+                    "description": "Segments whose contacts are excluded from the campaign's recipients.",
+                    "items": {
+                      "properties": {
+                        "id": {
+                          "description": "The id of the excluded segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the excluded segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Excluded Segments",
+                    "type": "array"
+                  },
+                  "targets": {
+                    "description": "Segments the campaign is sent to.",
+                    "items": {
+                      "properties": {
+                        "definition": {
+                          "type": "object",
+                          "title": "Segment Definition",
+                          "description": "For `custom_pro` targets, the advanced conditions written for this campaign, in the shape Add Segment (`POST /3.0/segments`) takes, so they can be sent back unchanged. Other segments have an `id` instead.",
+                          "additionalProperties": {
+                            "description": "The properties of the definition: `schema_version`, `contacts`, `match`, and `conditions`."
+                          }
+                        },
+                        "id": {
+                          "description": "The id of the segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt`, `custom`, `custom_pro` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Target Segments",
+                    "type": "array"
+                  }
+                },
+                "title": "Segments",
+                "type": "object"
               }
             },
             "required": [
@@ -3133,6 +3198,13 @@
             "description": "As Mailchimp evolves beyond email, you may eventually have contacts without email addresses. While the `id` is the MD5 hash of their email address, this `contact_id` is agnostic of contact’s inclusion of an email address.",
             "readOnly": true,
             "title": "Contact ID",
+            "type": "string"
+          },
+          "date_added": {
+            "description": "The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Date Added",
             "type": "string"
           },
           "email_address": {
@@ -5745,6 +5817,71 @@
                 "readOnly": true,
                 "title": "Segment Text",
                 "type": "string"
+              },
+              "segments": {
+                "description": "The segments the campaign is sent to or excludes.",
+                "properties": {
+                  "excluded": {
+                    "description": "Segments whose contacts are excluded from the campaign's recipients.",
+                    "items": {
+                      "properties": {
+                        "id": {
+                          "description": "The id of the excluded segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the excluded segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Excluded Segments",
+                    "type": "array"
+                  },
+                  "targets": {
+                    "description": "Segments the campaign is sent to.",
+                    "items": {
+                      "properties": {
+                        "definition": {
+                          "type": "object",
+                          "title": "Segment Definition",
+                          "description": "For `custom_pro` targets, the advanced conditions written for this campaign, in the shape Add Segment (`POST /3.0/segments`) takes, so they can be sent back unchanged. Other segments have an `id` instead.",
+                          "additionalProperties": {
+                            "description": "The properties of the definition: `schema_version`, `contacts`, `match`, and `conditions`."
+                          }
+                        },
+                        "id": {
+                          "description": "The id of the segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt`, `custom`, `custom_pro` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Target Segments",
+                    "type": "array"
+                  }
+                },
+                "title": "Segments",
+                "type": "object"
               }
             },
             "title": "List",
@@ -7158,6 +7295,13 @@
             "title": "Contact ID",
             "type": "string"
           },
+          "date_added": {
+            "description": "The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Date Added",
+            "type": "string"
+          },
           "email_address": {
             "description": "Email address for a subscriber.",
             "title": "Email Address",
@@ -7397,6 +7541,328 @@
         },
         "title": "List Members",
         "type": "object"
+      },
+      "FacebookAd": {
+        "properties": {
+          "canceled_at": {
+            "description": "The date and time the outreach was canceled in ISO 8601 format.",
+            "format": "date-time",
+            "title": "Canceled At",
+            "type": "string"
+          },
+          "create_time": {
+            "description": "The date and time the outreach was created in ISO 8601 format.",
+            "format": "date-time",
+            "title": "Create Time",
+            "type": "string"
+          },
+          "has_segment": {
+            "description": "If this outreach targets a segment of your audience.",
+            "title": "Has Segment",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Unique ID of an Outreach.",
+            "title": "ID",
+            "type": "string"
+          },
+          "name": {
+            "description": "Title or name of an Outreach.",
+            "title": "Name",
+            "type": "string"
+          },
+          "published_time": {
+            "description": "The date and time the outreach was (or will be) published in ISO 8601 format.",
+            "format": "date-time",
+            "title": "Publish Time",
+            "type": "string"
+          },
+          "recipients": {
+            "description": "High level audience information for who the outreach targets.",
+            "properties": {
+              "list_id": {
+                "description": "The unique list id.",
+                "title": "List ID",
+                "type": "string"
+              },
+              "list_is_active": {
+                "description": "The status of the list used, namely if it's deleted or disabled.",
+                "readOnly": true,
+                "title": "List Status",
+                "type": "boolean"
+              },
+              "list_name": {
+                "description": "The name of the list.",
+                "readOnly": true,
+                "title": "List Name",
+                "type": "string"
+              },
+              "recipient_count": {
+                "description": "Count of the recipients on the associated list. Formatted as an integer.",
+                "readOnly": true,
+                "title": "Recipient Count",
+                "type": "integer"
+              },
+              "segment_opts": {
+                "description": "An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.",
+                "properties": {
+                  "conditions": {
+                    "$ref": "#/components/schemas/SegmentType"
+                  },
+                  "match": {
+                    "description": "Segment match type.",
+                    "enum": [
+                      "any",
+                      "all"
+                    ],
+                    "title": "Match Type",
+                    "type": "string"
+                  },
+                  "prebuilt_segment_id": {
+                    "description": "The prebuilt segment id, if a prebuilt segment has been designated for this campaign.",
+                    "example": "subscribers-female",
+                    "title": "Prebuilt Segment Id",
+                    "type": "string"
+                  },
+                  "saved_segment_id": {
+                    "description": "The id for an existing saved segment.",
+                    "title": "Saved Segment ID",
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      }
+                    ]
+                  }
+                },
+                "title": "Segment Options",
+                "type": "object"
+              },
+              "segments": {
+                "description": "The segments the campaign is sent to or excludes.",
+                "properties": {
+                  "excluded": {
+                    "description": "Segments whose contacts are excluded from the campaign's recipients.",
+                    "items": {
+                      "properties": {
+                        "id": {
+                          "description": "The id of the excluded segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the excluded segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Excluded Segments",
+                    "type": "array"
+                  },
+                  "targets": {
+                    "description": "Segments the campaign is sent to.",
+                    "items": {
+                      "properties": {
+                        "definition": {
+                          "type": "object",
+                          "title": "Segment Definition",
+                          "description": "For `custom_pro` targets, the advanced conditions written for this campaign, in the shape Add Segment (`POST /3.0/segments`) takes, so they can be sent back unchanged. Other segments have an `id` instead.",
+                          "additionalProperties": {
+                            "description": "The properties of the definition: `schema_version`, `contacts`, `match`, and `conditions`."
+                          }
+                        },
+                        "id": {
+                          "description": "The id of the segment. Advanced segments use their UUID, which can be sent back in a request; saved and static segments use their integer id as a string. Segments the API can only keep, such as `custom` conditions, have no id; send them back as listed to keep them.",
+                          "title": "Segment ID",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "The name of the segment.",
+                          "title": "Segment Name",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "The kind of segment, such as `saved`, `static`, `saved_pro`, `prebuilt`, `custom`, `custom_pro` or `external`.",
+                          "title": "Segment Type",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": "Target Segments",
+                    "type": "array"
+                  }
+                },
+                "title": "Segments",
+                "type": "object"
+              },
+              "segment_text": {
+                "description": "A description of the [segment](https://mailchimp.com/help/save-and-manage-segments/) used for the campaign. Formatted as a string marked up with HTML.",
+                "readOnly": true,
+                "title": "Segment Text",
+                "type": "string"
+              }
+            },
+            "title": "Recipients",
+            "type": "object"
+          },
+          "report_summary": {
+            "description": "High level reporting stats for an outreach.",
+            "properties": {
+              "click_rate": {
+                "type": "number"
+              },
+              "clicks": {
+                "type": "integer"
+              },
+              "conversion_rate": {
+                "type": "number"
+              },
+              "ecommerce": {
+                "properties": {
+                  "average_order_revenue": {
+                    "type": "number"
+                  },
+                  "currency_code": {
+                    "type": "string"
+                  },
+                  "total_revenue": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "engagements": {
+                "type": "integer"
+              },
+              "impressions": {
+                "type": "number"
+              },
+              "open_rate": {
+                "type": "number"
+              },
+              "opens": {
+                "type": "integer"
+              },
+              "proxy_excluded_open_rate": {
+                "type": "number"
+              },
+              "proxy_excluded_opens": {
+                "type": "integer"
+              },
+              "proxy_excluded_unique_opens": {
+                "type": "integer"
+              },
+              "reach": {
+                "type": "integer"
+              },
+              "subscriber_clicks": {
+                "type": "integer"
+              },
+              "subscribes": {
+                "type": "integer"
+              },
+              "total_sent": {
+                "type": "integer"
+              },
+              "unique_opens": {
+                "type": "integer"
+              },
+              "unique_visits": {
+                "type": "integer"
+              },
+              "visits": {
+                "type": "integer"
+              }
+            },
+            "title": "Report Summary",
+            "type": "object"
+          },
+          "show_report": {
+            "description": "Outreach report availability. Note: This property is hotly debated in what it _should_ convey. See [MCP-1371](https://jira.mailchimp.com/browse/MCP-1371) for more context.",
+            "title": "Show Report",
+            "type": "boolean"
+          },
+          "start_time": {
+            "description": "The date and time the outreach was started in ISO 8601 format.",
+            "format": "date-time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "status": {
+            "description": "The status of this outreach.",
+            "enum": [
+              "save",
+              "paused",
+              "schedule",
+              "scheduled",
+              "sending",
+              "sent",
+              "canceled",
+              "canceling",
+              "active",
+              "disconnected",
+              "somepaused",
+              "draft",
+              "completed",
+              "partialRejected",
+              "pending",
+              "rejected",
+              "published",
+              "unpublished"
+            ],
+            "title": "Outreach Status",
+            "type": "string"
+          },
+          "type": {
+            "description": "The type of outreach this object is.",
+            "enum": [
+              "regular",
+              "email-touchpoint",
+              "plaintext",
+              "rss",
+              "reconfirm",
+              "variate",
+              "absplit",
+              "automation",
+              "facebook",
+              "google",
+              "autoresponder",
+              "transactional",
+              "page",
+              "website",
+              "social_post",
+              "survey",
+              "customer_journey",
+              "sms"
+            ],
+            "title": "Outreach Type",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "The date and time the outreach was last updated in ISO 8601 format.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "web_id": {
+            "description": "The ID used in the Mailchimp web application. For example, for a `regular` outreach, you can view this campaign in your Mailchimp account at `https://{dc}.admin.mailchimp.com/campaigns/show/?id={web_id}`.",
+            "title": "Web ID",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "FacebookAd"
       },
       "AutomationWorkflow": {
         "description": "A summary of an individual Automation workflow's settings and content.",
@@ -7873,263 +8339,6 @@
         },
         "title": "E-commerce Cart Line Item",
         "type": "object"
-      },
-      "FacebookAd": {
-        "properties": {
-          "canceled_at": {
-            "description": "The date and time the outreach was canceled in ISO 8601 format.",
-            "format": "date-time",
-            "title": "Canceled At",
-            "type": "string"
-          },
-          "create_time": {
-            "description": "The date and time the outreach was created in ISO 8601 format.",
-            "format": "date-time",
-            "title": "Create Time",
-            "type": "string"
-          },
-          "has_segment": {
-            "description": "If this outreach targets a segment of your audience.",
-            "title": "Has Segment",
-            "type": "boolean"
-          },
-          "id": {
-            "description": "Unique ID of an Outreach.",
-            "title": "ID",
-            "type": "string"
-          },
-          "name": {
-            "description": "Title or name of an Outreach.",
-            "title": "Name",
-            "type": "string"
-          },
-          "published_time": {
-            "description": "The date and time the outreach was (or will be) published in ISO 8601 format.",
-            "format": "date-time",
-            "title": "Publish Time",
-            "type": "string"
-          },
-          "recipients": {
-            "description": "High level audience information for who the outreach targets.",
-            "properties": {
-              "list_id": {
-                "description": "The unique list id.",
-                "title": "List ID",
-                "type": "string"
-              },
-              "list_is_active": {
-                "description": "The status of the list used, namely if it's deleted or disabled.",
-                "readOnly": true,
-                "title": "List Status",
-                "type": "boolean"
-              },
-              "list_name": {
-                "description": "The name of the list.",
-                "readOnly": true,
-                "title": "List Name",
-                "type": "string"
-              },
-              "recipient_count": {
-                "description": "Count of the recipients on the associated list. Formatted as an integer.",
-                "readOnly": true,
-                "title": "Recipient Count",
-                "type": "integer"
-              },
-              "segment_opts": {
-                "description": "An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.",
-                "properties": {
-                  "conditions": {
-                    "$ref": "#/components/schemas/SegmentType"
-                  },
-                  "match": {
-                    "description": "Segment match type.",
-                    "enum": [
-                      "any",
-                      "all"
-                    ],
-                    "title": "Match Type",
-                    "type": "string"
-                  },
-                  "prebuilt_segment_id": {
-                    "description": "The prebuilt segment id, if a prebuilt segment has been designated for this campaign.",
-                    "example": "subscribers-female",
-                    "title": "Prebuilt Segment Id",
-                    "type": "string"
-                  },
-                  "saved_segment_id": {
-                    "description": "The id for an existing saved segment.",
-                    "title": "Saved Segment ID",
-                    "oneOf": [
-                      {
-                        "type": "integer"
-                      },
-                      {
-                        "type": "string",
-                        "pattern": "^[0-9]+$"
-                      }
-                    ]
-                  }
-                },
-                "title": "Segment Options",
-                "type": "object"
-              },
-              "segment_text": {
-                "description": "A description of the [segment](https://mailchimp.com/help/save-and-manage-segments/) used for the campaign. Formatted as a string marked up with HTML.",
-                "readOnly": true,
-                "title": "Segment Text",
-                "type": "string"
-              }
-            },
-            "title": "Recipients",
-            "type": "object"
-          },
-          "report_summary": {
-            "description": "High level reporting stats for an outreach.",
-            "properties": {
-              "click_rate": {
-                "type": "number"
-              },
-              "clicks": {
-                "type": "integer"
-              },
-              "conversion_rate": {
-                "type": "number"
-              },
-              "ecommerce": {
-                "properties": {
-                  "average_order_revenue": {
-                    "type": "number"
-                  },
-                  "currency_code": {
-                    "type": "string"
-                  },
-                  "total_revenue": {
-                    "type": "number"
-                  }
-                },
-                "type": "object"
-              },
-              "engagements": {
-                "type": "integer"
-              },
-              "impressions": {
-                "type": "number"
-              },
-              "open_rate": {
-                "type": "number"
-              },
-              "opens": {
-                "type": "integer"
-              },
-              "proxy_excluded_open_rate": {
-                "type": "number"
-              },
-              "proxy_excluded_opens": {
-                "type": "integer"
-              },
-              "proxy_excluded_unique_opens": {
-                "type": "integer"
-              },
-              "reach": {
-                "type": "integer"
-              },
-              "subscriber_clicks": {
-                "type": "integer"
-              },
-              "subscribes": {
-                "type": "integer"
-              },
-              "total_sent": {
-                "type": "integer"
-              },
-              "unique_opens": {
-                "type": "integer"
-              },
-              "unique_visits": {
-                "type": "integer"
-              },
-              "visits": {
-                "type": "integer"
-              }
-            },
-            "title": "Report Summary",
-            "type": "object"
-          },
-          "show_report": {
-            "description": "Outreach report availability. Note: This property is hotly debated in what it _should_ convey. See [MCP-1371](https://jira.mailchimp.com/browse/MCP-1371) for more context.",
-            "title": "Show Report",
-            "type": "boolean"
-          },
-          "start_time": {
-            "description": "The date and time the outreach was started in ISO 8601 format.",
-            "format": "date-time",
-            "title": "Start Time",
-            "type": "string"
-          },
-          "status": {
-            "description": "The status of this outreach.",
-            "enum": [
-              "save",
-              "paused",
-              "schedule",
-              "scheduled",
-              "sending",
-              "sent",
-              "canceled",
-              "canceling",
-              "active",
-              "disconnected",
-              "somepaused",
-              "draft",
-              "completed",
-              "partialRejected",
-              "pending",
-              "rejected",
-              "published",
-              "unpublished"
-            ],
-            "title": "Outreach Status",
-            "type": "string"
-          },
-          "type": {
-            "description": "The type of outreach this object is.",
-            "enum": [
-              "regular",
-              "email-touchpoint",
-              "plaintext",
-              "rss",
-              "reconfirm",
-              "variate",
-              "absplit",
-              "automation",
-              "facebook",
-              "google",
-              "autoresponder",
-              "transactional",
-              "page",
-              "website",
-              "social_post",
-              "survey",
-              "customer_journey",
-              "sms"
-            ],
-            "title": "Outreach Type",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "The date and time the outreach was last updated in ISO 8601 format.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
-          },
-          "web_id": {
-            "description": "The ID used in the Mailchimp web application. For example, for a `regular` outreach, you can view this campaign in your Mailchimp account at `https://{dc}.admin.mailchimp.com/campaigns/show/?id={web_id}`.",
-            "title": "Web ID",
-            "type": "integer"
-          }
-        },
-        "type": "object",
-        "title": "FacebookAd"
       },
       "ECommerceProductVariant": {
         "description": "Information about a specific product variant.",
@@ -9396,6 +9605,143 @@
           }
         }
       },
+      "ConnectedSite": {
+        "description": "Information about a specific connected site.",
+        "properties": {
+          "_links": {
+            "description": "A list of link types and descriptions for the API schema documents.",
+            "items": {
+              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
+              "properties": {
+                "href": {
+                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
+                  "readOnly": true,
+                  "title": "Href",
+                  "type": "string"
+                },
+                "method": {
+                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
+                  "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS",
+                    "HEAD"
+                  ],
+                  "readOnly": true,
+                  "title": "Method",
+                  "type": "string"
+                },
+                "rel": {
+                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
+                  "readOnly": true,
+                  "title": "Rel",
+                  "type": "string"
+                },
+                "schema": {
+                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
+                  "readOnly": true,
+                  "title": "Schema",
+                  "type": "string"
+                },
+                "targetSchema": {
+                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
+                  "readOnly": true,
+                  "title": "Target Schema",
+                  "type": "string"
+                }
+              },
+              "title": "Resource Link",
+              "type": "object"
+            },
+            "readOnly": true,
+            "title": "Links",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "The date and time the connected site was created in ISO 8601 format.",
+            "example": "2015-07-15T19:28:00+00:00",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Creation Time",
+            "type": "string"
+          },
+          "domain": {
+            "description": "The connected site domain.",
+            "example": "example.myshopify.com",
+            "readOnly": true,
+            "title": "Domain",
+            "type": "string"
+          },
+          "foreign_id": {
+            "description": "The unique identifier for the site.",
+            "example": "a180c384d7db88b if created in-app, MC001 if created via API",
+            "readOnly": true,
+            "title": "Connected Site Foreign ID",
+            "type": "string"
+          },
+          "is_pixel_enabled": {
+            "description": "Whether the Mailchimp tracking pixel is enabled for this connected site.",
+            "example": false,
+            "readOnly": true,
+            "title": "Is Pixel Enabled",
+            "type": "boolean"
+          },
+          "list_id": {
+            "description": "The unique identifier for the list associated with the connected site, if any. Required before enabling the Mailchimp tracking pixel.",
+            "example": "1a2df69511",
+            "readOnly": true,
+            "title": "List ID",
+            "type": "string"
+          },
+          "platform": {
+            "description": "The platform of the connected site.",
+            "example": "shopify, magento, bigcommerce, woocommerce",
+            "readOnly": true,
+            "title": "Connected Site Platform",
+            "type": "string"
+          },
+          "site_script": {
+            "description": "The script used to connect your site with Mailchimp.",
+            "properties": {
+              "fragment": {
+                "description": "A pre-built script that you can copy-and-paste into your site to integrate it with Mailchimp.",
+                "example": "<script id=\"mcjs\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\"script\",\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\");</script>",
+                "title": "Script Fragment",
+                "type": "string"
+              },
+              "url": {
+                "description": "The URL used for any integrations that offer built-in support for connected sites.",
+                "example": "https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js",
+                "title": "Script URL",
+                "type": "string"
+              }
+            },
+            "readOnly": true,
+            "title": "Script",
+            "type": "object"
+          },
+          "store_id": {
+            "description": "The unique identifier for the ecommerce store that's associated with the connected site (if any). The store_id for a specific connected site can't change.",
+            "example": "MC001",
+            "readOnly": true,
+            "title": "Store ID",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "The date and time the connected site was last updated in ISO 8601 format.",
+            "example": "2015-07-15T19:35:00+00:00",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Update Time",
+            "type": "string"
+          }
+        },
+        "title": "Connected Site",
+        "type": "object"
+      },
       "GalleryFile": {
         "description": "An individual file listed in the File Manager.",
         "properties": {
@@ -10263,129 +10609,6 @@
           }
         },
         "title": "Member Notes",
-        "type": "object"
-      },
-      "ConnectedSite": {
-        "description": "Information about a specific connected site.",
-        "properties": {
-          "_links": {
-            "description": "A list of link types and descriptions for the API schema documents.",
-            "items": {
-              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
-              "properties": {
-                "href": {
-                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
-                  "readOnly": true,
-                  "title": "Href",
-                  "type": "string"
-                },
-                "method": {
-                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
-                  "enum": [
-                    "GET",
-                    "POST",
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                    "OPTIONS",
-                    "HEAD"
-                  ],
-                  "readOnly": true,
-                  "title": "Method",
-                  "type": "string"
-                },
-                "rel": {
-                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
-                  "readOnly": true,
-                  "title": "Rel",
-                  "type": "string"
-                },
-                "schema": {
-                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
-                  "readOnly": true,
-                  "title": "Schema",
-                  "type": "string"
-                },
-                "targetSchema": {
-                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
-                  "readOnly": true,
-                  "title": "Target Schema",
-                  "type": "string"
-                }
-              },
-              "title": "Resource Link",
-              "type": "object"
-            },
-            "readOnly": true,
-            "title": "Links",
-            "type": "array"
-          },
-          "created_at": {
-            "description": "The date and time the connected site was created in ISO 8601 format.",
-            "example": "2015-07-15T19:28:00+00:00",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Creation Time",
-            "type": "string"
-          },
-          "domain": {
-            "description": "The connected site domain.",
-            "example": "example.myshopify.com",
-            "readOnly": true,
-            "title": "Domain",
-            "type": "string"
-          },
-          "foreign_id": {
-            "description": "The unique identifier for the site.",
-            "example": "a180c384d7db88b if created in-app, MC001 if created via API",
-            "readOnly": true,
-            "title": "Connected Site Foreign ID",
-            "type": "string"
-          },
-          "platform": {
-            "description": "The platform of the connected site.",
-            "example": "shopify, magento, bigcommerce, woocommerce",
-            "readOnly": true,
-            "title": "Connected Site Platform",
-            "type": "string"
-          },
-          "site_script": {
-            "description": "The script used to connect your site with Mailchimp.",
-            "properties": {
-              "fragment": {
-                "description": "A pre-built script that you can copy-and-paste into your site to integrate it with Mailchimp.",
-                "example": "<script id=\"mcjs\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\"script\",\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\");</script>",
-                "title": "Script Fragment",
-                "type": "string"
-              },
-              "url": {
-                "description": "The URL used for any integrations that offer built-in support for connected sites.",
-                "example": "https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js",
-                "title": "Script URL",
-                "type": "string"
-              }
-            },
-            "readOnly": true,
-            "title": "Script",
-            "type": "object"
-          },
-          "store_id": {
-            "description": "The unique identifier for the ecommerce store that's associated with the connected site (if any). The store_id for a specific connected site can't change.",
-            "example": "MC001",
-            "readOnly": true,
-            "title": "Store ID",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "The date and time the connected site was last updated in ISO 8601 format.",
-            "example": "2015-07-15T19:35:00+00:00",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Update Time",
-            "type": "string"
-          }
-        },
-        "title": "Connected Site",
         "type": "object"
       },
       "EcommerceStoresOrdersPost": {
@@ -15898,7 +16121,7 @@
       "email": "apihelp@mailchimp.com",
       "name": "Mailchimp API Support"
     },
-    "description": "Whether you’re managing your own campaigns, providing Mailchimp services to your customers or clients, or writing a mobile app, the Mailchimp API has features to manage and sync your contact data.\n\nAudiences are at the core of sending campaigns with Mailchimp. You can use the API to [set up an audience](https://mailchimp.com/developer/marketing/guides/create-your-first-audience/) and add contacts to that audience; you can then organize those contacts with [tags](https://mailchimp.com/developer/marketing/guides/organize-contacts-with-tags/) or segment them by activity with [events](https://mailchimp.com/developer/marketing/guides/track-outside-activity-events/).\n\nThe API can also be a source of data for your application. [Webhooks](https://mailchimp.com/developer/marketing/guides/sync-audience-data-webhooks/) collect and transmit information about your audience to you in near real time. And if you’re selling products on an external store, you can integrate your audience behavior using Mailchimp’s  [E-commerce features](https://mailchimp.com/developer/marketing/docs/e-commerce/).\n\nYou can also use the API to handle data in different ways for different purposes. If you are syncing a large amount of data with Mailchimp, you can use [batches](https://mailchimp.com/developer/marketing/guides/run-async-requests-batch-endpoint/) to avoid hitting the API request limits. For building integrations that let other users access data from their own Mailchimp accounts, you should [authenticate with OAuth 2](https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/). And if you’re developing an app for iOS or Android, the [Mobile SDK](https://mailchimp.com/developer/marketing/docs/mobile-sdk/) provides an easy way to work with a mobile-focused subset of the API’s functionality.",
+    "description": "The Mailchimp Marketing API provides programmatic access to Mailchimp data and functionality.\nUse this API to manage audiences, campaigns, automations, and more.\n\n## Authentication\n\nThe API supports two authentication methods:\n\n- **API Key**: Use HTTP Basic authentication with any string as the username and your API key as the password. Alternatively, pass the API key as a Bearer token in the Authorization header.\n- **OAuth 2**: Use the OAuth 2 authorization code flow for integrations that access other users' accounts.\n\n## Base URL\n\nAll API requests use the format `https://api.mailchimp.com/3.0/`.\n\n## Pagination\n\nList endpoints use offset-based or cursor-based pagination. Check each endpoint's parameters to see which method it supports. Either way, `count` sets the page size, up to 1000.\n\n- **Offset-based**: Use `count` and `offset` to choose a page. Responses include `total_items` to indicate the full result set size.\n- **Cursor-based**: Endpoints such as `GET /3.0/segments` return a `next_cursor` value. To get the next page, set the `cursor` query parameter to that value. If a response has no `next_cursor`, there are no more pages.\n\n## Rate Limits\n\nThe API enforces rate limits of 10 simultaneous connections. If you exceed this limit, you'll receive a `429 Too Many Requests` response.",
     "summary": "Manage audiences, integrate your data, and send timely, relevant email campaigns.",
     "termsOfService": "https://mailchimp.com/legal/api_use/",
     "title": "Mailchimp API",
@@ -17709,7 +17932,7 @@
             "x-title": "Merge Field Validation Mode"
           },
           {
-            "description": "Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.",
+            "description": "Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.",
             "in": "query",
             "name": "data_mode",
             "schema": {
@@ -17998,6 +18221,109 @@
       }
     },
     "/3.0/audiences/{audience_id}/contacts/{contact_id}": {
+      "delete": {
+        "description": "Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).",
+        "operationId": "deleteAudienceContact",
+        "parameters": [
+          {
+            "description": "The unique ID for the audience.",
+            "in": "path",
+            "name": "audience_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-title": "Audience ID"
+            },
+            "x-title": "Audience ID"
+          },
+          {
+            "description": "A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).",
+            "in": "path",
+            "name": "contact_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-title": "Contact ID or Channel Hash"
+            },
+            "x-title": "Contact ID or Channel Hash"
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "Empty Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "description": "An error generated by the Mailchimp API. The response conforms to [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457).",
+                  "properties": {
+                    "detail": {
+                      "description": "A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).",
+                      "examples": [
+                        "The requested resource could not be found."
+                      ],
+                      "title": "Error Message",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.",
+                      "examples": [
+                        "995c5cb0-3280-4a6e-808b-3b096d0bb219"
+                      ],
+                      "title": "Instance ID",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.",
+                      "examples": [
+                        404
+                      ],
+                      "title": "HTTP Status Code",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "description": "A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.",
+                      "examples": [
+                        "Resource Not Found"
+                      ],
+                      "title": "Error Title",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.",
+                      "examples": [
+                        "https://mailchimp.com/developer/marketing/docs/errors/"
+                      ],
+                      "title": "Problem Type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "instance",
+                    "status",
+                    "title",
+                    "type"
+                  ],
+                  "title": "Problem Detail Document",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error generated by the Mailchimp API."
+          }
+        },
+        "summary": "Delete a contact",
+        "tags": [
+          "audiences"
+        ],
+        "x-custom-config": {
+          "methodNameCamel": "deleteAudienceContact",
+          "methodNameSnake": "delete_audience_contact"
+        }
+      },
       "get": {
         "description": "Retrieve a specific omni-channel contact in an audience.",
         "operationId": "getAudienceContact",
@@ -18178,7 +18504,7 @@
             "x-title": "Merge Field Validation Mode"
           },
           {
-            "description": "Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.",
+            "description": "Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.",
             "in": "query",
             "name": "data_mode",
             "schema": {
@@ -18906,6 +19232,13 @@
                       },
                       "title": "Segments",
                       "type": "array"
+                    },
+                    "total_items": {
+                      "description": "The total number of segments that match the request. It does not change with `count` or `cursor`.",
+                      "example": 12,
+                      "readOnly": true,
+                      "title": "Total Segments",
+                      "type": "integer"
                     }
                   },
                   "type": "object"
@@ -19934,13 +20267,13 @@
             "x-title": "Count"
           },
           {
-            "description": "The number of members to return in one page. The default is 100000. The maximum is 500000.",
+            "description": "The number of members to return in one page. The default is 1000. The maximum is 100000.",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
-              "default": 100000,
-              "maximum": 500000,
+              "default": 1000,
+              "maximum": 100000,
               "type": "integer",
               "x-title": "Limit"
             },
@@ -20181,7 +20514,10 @@
                       "example": 4213,
                       "readOnly": true,
                       "title": "Count",
-                      "type": "integer"
+                      "type": [
+                        "null",
+                        "integer"
+                      ]
                     }
                   },
                   "type": "object"
@@ -24309,6 +24645,67 @@
             },
             "description": ""
           },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "description": "An error generated by the Mailchimp API. The response conforms to [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457).",
+                  "properties": {
+                    "detail": {
+                      "description": "A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).",
+                      "examples": [
+                        "The requested resource could not be found."
+                      ],
+                      "title": "Error Message",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.",
+                      "examples": [
+                        "995c5cb0-3280-4a6e-808b-3b096d0bb219"
+                      ],
+                      "title": "Instance ID",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.",
+                      "examples": [
+                        404
+                      ],
+                      "title": "HTTP Status Code",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "description": "A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.",
+                      "examples": [
+                        "Resource Not Found"
+                      ],
+                      "title": "Error Title",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.",
+                      "examples": [
+                        "https://mailchimp.com/developer/marketing/docs/errors/"
+                      ],
+                      "title": "Problem Type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "instance",
+                    "status",
+                    "title",
+                    "type"
+                  ],
+                  "title": "Problem Detail Document",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The request body was too large. Please split the batch into multiple requests of smaller size."
+          },
           "default": {
             "content": {
               "application/problem+json": {
@@ -25746,6 +26143,31 @@
                         },
                         "title": "Segment Options",
                         "type": "object"
+                      },
+                      "segments": {
+                        "description": "The target and excluded segments for the new campaign. If `segment_opts` is sent too, as when another campaign's GET recipients are copied, it must describe the target these segments give the campaign, or the request returns an error. Up to 10 segments in each list.",
+                        "properties": {
+                          "excluded": {
+                            "description": "Segments whose contacts are excluded. At most 10.",
+                            "items": {
+                              "description": "A segment: its integer id (saved or static), its UUID (advanced), or an object with the segment's `id` and `type` as a GET returns it. Prebuilt segments are named as `{\"type\": \"prebuilt\", \"id\": \"<prebuilt id>\"}`. A target can also be advanced conditions written for this campaign, as `{\"type\": \"custom_pro\", \"definition\": {...}}` with a definition in the shape Add Segment (`POST /3.0/segments`) takes. They are stored on the campaign as a copy, not as a link to a saved segment, and cannot be an exclusion. A segment a GET lists without an id or definition, such as `{\"type\": \"custom\"}` for conditions written in the Mailchimp app, and an external segment, `{\"type\": \"external\", \"id\": \"<id from GET>\"}`, keep that segment as stored when sent back; they cannot be added."
+                            },
+                            "maxItems": 10,
+                            "title": "Excluded Segments",
+                            "type": "array"
+                          },
+                          "targets": {
+                            "description": "Segments to send to. At most 10.",
+                            "items": {
+                              "description": "A segment: its integer id (saved or static), its UUID (advanced), or an object with the segment's `id` and `type` as a GET returns it. Prebuilt segments are named as `{\"type\": \"prebuilt\", \"id\": \"<prebuilt id>\"}`. A target can also be advanced conditions written for this campaign, as `{\"type\": \"custom_pro\", \"definition\": {...}}` with a definition in the shape Add Segment (`POST /3.0/segments`) takes. They are stored on the campaign as a copy, not as a link to a saved segment, and cannot be an exclusion. A segment a GET lists without an id or definition, such as `{\"type\": \"custom\"}` for conditions written in the Mailchimp app, and an external segment, `{\"type\": \"external\", \"id\": \"<id from GET>\"}`, keep that segment as stored when sent back; they cannot be added."
+                            },
+                            "maxItems": 10,
+                            "title": "Target Segments",
+                            "type": "array"
+                          }
+                        },
+                        "title": "Segments",
+                        "type": "object"
                       }
                     },
                     "required": [
@@ -26458,6 +26880,31 @@
                           }
                         },
                         "title": "Segment Options",
+                        "type": "object"
+                      },
+                      "segments": {
+                        "description": "The target and excluded segments for the campaign. A list you leave out keeps its current segments, unless `list_id` changes in the same request, which clears both. A GET response can be sent back with either `segments` or `segment_opts` edited: the one sent back unchanged is not written. Changing both in one request returns an error. A `segment_opts` change describes one target, so it replaces every current target and keeps the exclusions, except an exclusion of the new target, which is removed. Up to 10 segments in each list.",
+                        "properties": {
+                          "excluded": {
+                            "description": "Segments whose contacts are excluded. At most 10.",
+                            "items": {
+                              "description": "A segment: its integer id (saved or static), its UUID (advanced), or an object with the segment's `id` and `type` as a GET returns it. Prebuilt segments are named as `{\"type\": \"prebuilt\", \"id\": \"<prebuilt id>\"}`. A target can also be advanced conditions written for this campaign, as `{\"type\": \"custom_pro\", \"definition\": {...}}` with a definition in the shape Add Segment (`POST /3.0/segments`) takes. They are stored on the campaign as a copy, not as a link to a saved segment, and cannot be an exclusion. A segment a GET lists without an id or definition, such as `{\"type\": \"custom\"}` for conditions written in the Mailchimp app, and an external segment, `{\"type\": \"external\", \"id\": \"<id from GET>\"}`, keep that segment as stored when sent back; they cannot be added."
+                            },
+                            "maxItems": 10,
+                            "title": "Excluded Segments",
+                            "type": "array"
+                          },
+                          "targets": {
+                            "description": "Segments to send to. At most 10.",
+                            "items": {
+                              "description": "A segment: its integer id (saved or static), its UUID (advanced), or an object with the segment's `id` and `type` as a GET returns it. Prebuilt segments are named as `{\"type\": \"prebuilt\", \"id\": \"<prebuilt id>\"}`. A target can also be advanced conditions written for this campaign, as `{\"type\": \"custom_pro\", \"definition\": {...}}` with a definition in the shape Add Segment (`POST /3.0/segments`) takes. They are stored on the campaign as a copy, not as a link to a saved segment, and cannot be an exclusion. A segment a GET lists without an id or definition, such as `{\"type\": \"custom\"}` for conditions written in the Mailchimp app, and an external segment, `{\"type\": \"external\", \"id\": \"<id from GET>\"}`, keep that segment as stored when sent back; they cannot be added."
+                            },
+                            "maxItems": 10,
+                            "title": "Target Segments",
+                            "type": "array"
+                          }
+                        },
+                        "title": "Segments",
                         "type": "object"
                       }
                     },
@@ -29363,6 +29810,12 @@
                     "example": "MC001",
                     "title": "Connected Site Foreign ID",
                     "type": "string"
+                  },
+                  "list_id": {
+                    "description": "The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.",
+                    "example": "1a2df69511",
+                    "title": "List ID",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -29679,6 +30132,127 @@
           "methodNameCamel": "get",
           "methodNameSnake": "get"
         }
+      },
+      "patch": {
+        "description": "Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.",
+        "operationId": "patchConnectedSitesId",
+        "parameters": [
+          {
+            "description": "The unique identifier for the site.",
+            "in": "path",
+            "name": "connected_site_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-title": "Connected Site Foreign ID"
+            },
+            "x-title": "Connected Site Foreign ID"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "Information about a specific connected site.",
+                "properties": {
+                  "list_id": {
+                    "description": "The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.",
+                    "example": "1a2df69511",
+                    "title": "List ID",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "list_id"
+                ],
+                "title": "Connected Site",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectedSite"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "description": "An error generated by the Mailchimp API. The response conforms to [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457).",
+                  "properties": {
+                    "detail": {
+                      "description": "A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).",
+                      "examples": [
+                        "The requested resource could not be found."
+                      ],
+                      "title": "Error Message",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.",
+                      "examples": [
+                        "995c5cb0-3280-4a6e-808b-3b096d0bb219"
+                      ],
+                      "title": "Instance ID",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.",
+                      "examples": [
+                        404
+                      ],
+                      "title": "HTTP Status Code",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "description": "A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.",
+                      "examples": [
+                        "Resource Not Found"
+                      ],
+                      "title": "Error Title",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.",
+                      "examples": [
+                        "https://mailchimp.com/developer/marketing/docs/errors/"
+                      ],
+                      "title": "Problem Type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "instance",
+                    "status",
+                    "title",
+                    "type"
+                  ],
+                  "title": "Problem Detail Document",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error generated by the Mailchimp API."
+          }
+        },
+        "summary": "Update connected site",
+        "tags": [
+          "connected-sites"
+        ],
+        "x-custom-config": {
+          "methodNameCamel": "update",
+          "methodNameSnake": "update"
+        }
       }
     },
     "/3.0/connected-sites/{connected_site_id}/actions/verify-script-installation": {
@@ -29776,8 +30350,194 @@
         "x-pro-required": true
       }
     },
-    "/3.0/connected-sites/{connected_site_id}/actions/enable-pixel": {},
-    "/3.0/connected-sites/{connected_site_id}/actions/disable-pixel": {},
+    "/3.0/connected-sites/{connected_site_id}/actions/enable-pixel": {
+      "post": {
+        "description": "Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.",
+        "operationId": "postConnectedSitesIdActionsEnablePixel",
+        "parameters": [
+          {
+            "description": "The unique identifier for the site.",
+            "in": "path",
+            "name": "connected_site_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-title": "Connected Site Foreign ID"
+            },
+            "x-title": "Connected Site Foreign ID"
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "Empty Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "description": "An error generated by the Mailchimp API. The response conforms to [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457).",
+                  "properties": {
+                    "detail": {
+                      "description": "A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).",
+                      "examples": [
+                        "The requested resource could not be found."
+                      ],
+                      "title": "Error Message",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.",
+                      "examples": [
+                        "995c5cb0-3280-4a6e-808b-3b096d0bb219"
+                      ],
+                      "title": "Instance ID",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.",
+                      "examples": [
+                        404
+                      ],
+                      "title": "HTTP Status Code",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "description": "A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.",
+                      "examples": [
+                        "Resource Not Found"
+                      ],
+                      "title": "Error Title",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.",
+                      "examples": [
+                        "https://mailchimp.com/developer/marketing/docs/errors/"
+                      ],
+                      "title": "Problem Type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "instance",
+                    "status",
+                    "title",
+                    "type"
+                  ],
+                  "title": "Problem Detail Document",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error generated by the Mailchimp API."
+          }
+        },
+        "summary": "Enable pixel for connected site",
+        "tags": [
+          "connected-sites"
+        ],
+        "x-custom-config": {
+          "methodNameCamel": "enablePixel",
+          "methodNameSnake": "enable_pixel"
+        }
+      }
+    },
+    "/3.0/connected-sites/{connected_site_id}/actions/disable-pixel": {
+      "post": {
+        "description": "Disable the Mailchimp tracking pixel for a connected site.",
+        "operationId": "postConnectedSitesIdActionsDisablePixel",
+        "parameters": [
+          {
+            "description": "The unique identifier for the site.",
+            "in": "path",
+            "name": "connected_site_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-title": "Connected Site Foreign ID"
+            },
+            "x-title": "Connected Site Foreign ID"
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {},
+            "description": "Empty Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "description": "An error generated by the Mailchimp API. The response conforms to [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457).",
+                  "properties": {
+                    "detail": {
+                      "description": "A human-readable explanation specific to this occurrence of the problem. [Learn more about errors](/developer/guides/get-started-with-mailchimp-api-3/#Errors).",
+                      "examples": [
+                        "The requested resource could not be found."
+                      ],
+                      "title": "Error Message",
+                      "type": "string"
+                    },
+                    "instance": {
+                      "description": "A string that identifies this specific occurrence of the problem. Please provide this ID when contacting support.",
+                      "examples": [
+                        "995c5cb0-3280-4a6e-808b-3b096d0bb219"
+                      ],
+                      "title": "Instance ID",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "The HTTP status code (RFC2616, Section 6) generated by the origin server for this occurrence of the problem.",
+                      "examples": [
+                        404
+                      ],
+                      "title": "HTTP Status Code",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "description": "A short, human-readable summary of the problem type. It shouldn't change based on the occurrence of the problem, except for purposes of localization.",
+                      "examples": [
+                        "Resource Not Found"
+                      ],
+                      "title": "Error Title",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "An absolute URI that identifies the problem type. When dereferenced, it should provide human-readable documentation for the problem type.",
+                      "examples": [
+                        "https://mailchimp.com/developer/marketing/docs/errors/"
+                      ],
+                      "title": "Problem Type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "instance",
+                    "status",
+                    "title",
+                    "type"
+                  ],
+                  "title": "Problem Detail Document",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "An error generated by the Mailchimp API."
+          }
+        },
+        "summary": "Disable pixel for connected site",
+        "tags": [
+          "connected-sites"
+        ],
+        "x-custom-config": {
+          "methodNameCamel": "disablePixel",
+          "methodNameSnake": "disable_pixel"
+        }
+      }
+    },
     "/3.0/conversations": {
       "get": {
         "description": "Get a list of conversations for the account. Conversations has been deprecated in favor of Inbox and these endpoints don't include Inbox data. Past Conversations are still available via this endpoint, but new campaign replies and other Inbox messages aren’t available using this endpoint.",
@@ -34918,7 +35678,82 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ECommerceOrder"
+                  "description": "A collection of orders in a store.",
+                  "properties": {
+                    "_links": {
+                      "description": "A list of link types and descriptions for the API schema documents.",
+                      "items": {
+                        "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
+                        "properties": {
+                          "href": {
+                            "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
+                            "readOnly": true,
+                            "title": "Href",
+                            "type": "string"
+                          },
+                          "method": {
+                            "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
+                            "enum": [
+                              "GET",
+                              "POST",
+                              "PUT",
+                              "PATCH",
+                              "DELETE",
+                              "OPTIONS",
+                              "HEAD"
+                            ],
+                            "readOnly": true,
+                            "title": "Method",
+                            "type": "string"
+                          },
+                          "rel": {
+                            "description": "As with an HTML 'rel' attribute, this describes the type of link.",
+                            "readOnly": true,
+                            "title": "Rel",
+                            "type": "string"
+                          },
+                          "schema": {
+                            "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
+                            "readOnly": true,
+                            "title": "Schema",
+                            "type": "string"
+                          },
+                          "targetSchema": {
+                            "description": "For GETs, this is a URL representing the schema that the response should conform to.",
+                            "readOnly": true,
+                            "title": "Target Schema",
+                            "type": "string"
+                          }
+                        },
+                        "title": "Resource Link",
+                        "type": "object"
+                      },
+                      "readOnly": true,
+                      "title": "Links",
+                      "type": "array"
+                    },
+                    "orders": {
+                      "description": "An array of objects, each representing an order in a store.",
+                      "items": {
+                        "$ref": "#/components/schemas/ECommerceOrder"
+                      },
+                      "title": "Orders",
+                      "type": "array"
+                    },
+                    "store_id": {
+                      "description": "The unique identifier for the store.",
+                      "title": "Store ID",
+                      "type": "string"
+                    },
+                    "total_items": {
+                      "description": "The total number of items matching the query regardless of pagination.",
+                      "readOnly": true,
+                      "title": "Item Count",
+                      "type": "integer"
+                    }
+                  },
+                  "title": "Orders",
+                  "type": "object"
                 }
               }
             },
@@ -69050,6 +69885,7 @@
                 "title": "Create SMS Campaign",
                 "description": "The settings for creating a new SMS campaign.",
                 "required": [
+                  "list_id",
                   "name"
                 ],
                 "properties": {

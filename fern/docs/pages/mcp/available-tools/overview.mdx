@@ -1,0 +1,37 @@
+---
+title: Available tools
+description: The tools the Mailchimp MCP server exposes, with the permission each one needs.
+---
+
+The tools the Mailchimp MCP server exposes, with the permission each one needs.
+The core catalog loads when a client connects; the full catalog is available
+on request.
+
+## How the catalog works
+
+The server organizes its tools in two catalogs:
+
+- **[Core catalog](/mcp/available-tools/core-catalog).** Loaded when a client
+  connects, filtered to the permissions you granted. Covers four jobs: getting
+  performance answers, finding and acting on your audience, drafting and
+  scheduling campaigns, and seeing what your customers buy.
+- **[Full catalog](/mcp/available-tools/full-catalog).** Everything else
+  the server can do, grouped by family. Available on request:
+  the AI tool searches the catalog with `mailchimp_search_tools` and runs the
+  matching tool with `mailchimp_call_tool`. `mailchimp_call_tool` needs the
+  same permission as the tool it runs. You don't need to know a tool's name;
+  ask for what you want.
+
+A tool is available only if you've granted its permission group and your
+Mailchimp role allows it.
+
+## Permissions
+
+Every tool needs one of three permissions:
+
+- **Read.** Returns data. Available with the default permission.
+- **Write.** Changes something in your account. Preview, then confirm.
+- **Send.** Sends a test, schedules a campaign, or unschedules a campaign.
+  Preview, then confirm, every time.
+
+[Permissions and access](/mcp/guides/permissions) describes each group.
