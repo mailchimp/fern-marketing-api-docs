@@ -3200,6 +3200,13 @@
             "title": "Contact ID",
             "type": "string"
           },
+          "date_added": {
+            "description": "The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Date Added",
+            "type": "string"
+          },
           "email_address": {
             "description": "Email address for a subscriber.",
             "title": "Email Address",
@@ -7227,6 +7234,314 @@
         "title": "E-commerce Store",
         "type": "object"
       },
+      "ListsPost": {
+        "description": "Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.",
+        "properties": {
+          "_links": {
+            "description": "A list of link types and descriptions for the API schema documents.",
+            "items": {
+              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
+              "properties": {
+                "href": {
+                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
+                  "readOnly": true,
+                  "title": "Href",
+                  "type": "string"
+                },
+                "method": {
+                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
+                  "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS",
+                    "HEAD"
+                  ],
+                  "readOnly": true,
+                  "title": "Method",
+                  "type": "string"
+                },
+                "rel": {
+                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
+                  "readOnly": true,
+                  "title": "Rel",
+                  "type": "string"
+                },
+                "schema": {
+                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
+                  "readOnly": true,
+                  "title": "Schema",
+                  "type": "string"
+                },
+                "targetSchema": {
+                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
+                  "readOnly": true,
+                  "title": "Target Schema",
+                  "type": "string"
+                }
+              },
+              "title": "Resource Link",
+              "type": "object"
+            },
+            "readOnly": true,
+            "title": "Links",
+            "type": "array"
+          },
+          "contact_id": {
+            "description": "A unique ID for the contact record.",
+            "readOnly": true,
+            "title": "Contact ID",
+            "type": "string"
+          },
+          "date_added": {
+            "description": "The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Date Added",
+            "type": "string"
+          },
+          "email_address": {
+            "description": "Email address for a subscriber.",
+            "title": "Email Address",
+            "type": "string"
+          },
+          "email_client": {
+            "description": "The list member's email client.",
+            "readOnly": true,
+            "title": "Email Client",
+            "type": "string"
+          },
+          "email_type": {
+            "description": "Type of email this member asked to get ('html' or 'text').",
+            "title": "Email Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The MD5 hash of the lowercase version of the list member's email address.",
+            "readOnly": true,
+            "title": "Email ID",
+            "type": "string"
+          },
+          "interests": {
+            "additionalProperties": {
+              "description": "Keys are interest IDs, values are booleans that describe whether the list member is in that group or not.",
+              "title": "Interest Value",
+              "type": "boolean"
+            },
+            "description": "The key of this object's properties is the ID of the interest in question.",
+            "title": "Subscriber Interests",
+            "type": "object"
+          },
+          "ip_opt": {
+            "description": "The IP address the subscriber used to confirm their opt-in status.",
+            "readOnly": true,
+            "title": "Opt-in IP",
+            "type": "string"
+          },
+          "ip_signup": {
+            "description": "IP address the subscriber signed up from.",
+            "readOnly": true,
+            "title": "Signup IP",
+            "type": "string"
+          },
+          "language": {
+            "description": "If set/detected, the [subscriber's language](https://mailchimp.com/help/view-and-edit-contact-languages/).",
+            "title": "Language",
+            "type": "string"
+          },
+          "last_changed": {
+            "description": "The date and time the member's info was last changed in ISO 8601 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Last Changed Date",
+            "type": "string"
+          },
+          "last_note": {
+            "description": "The most recent Note added about this member.",
+            "properties": {
+              "created_at": {
+                "description": "The date and time the note was created in ISO 8601 format.",
+                "format": "date-time",
+                "readOnly": true,
+                "title": "Created Time",
+                "type": "string"
+              },
+              "created_by": {
+                "description": "The author of the note.",
+                "readOnly": true,
+                "title": "Author",
+                "type": "string"
+              },
+              "note": {
+                "description": "The content of the note.",
+                "readOnly": true,
+                "title": "Note",
+                "type": "string"
+              },
+              "note_id": {
+                "description": "The note id.",
+                "readOnly": true,
+                "title": "Note ID",
+                "type": "integer"
+              }
+            },
+            "readOnly": true,
+            "title": "Notes",
+            "type": "object"
+          },
+          "list_id": {
+            "description": "The list id.",
+            "readOnly": true,
+            "title": "List ID",
+            "type": "string"
+          },
+          "location": {
+            "description": "Subscriber location information.",
+            "properties": {
+              "country_code": {
+                "description": "The unique code for the location country.",
+                "readOnly": true,
+                "title": "Country Code",
+                "type": "string"
+              },
+              "dstoff": {
+                "description": "The offset for timezones where daylight saving time is observed.",
+                "readOnly": true,
+                "title": "DST Offset",
+                "type": "integer"
+              },
+              "gmtoff": {
+                "description": "The time difference in hours from GMT.",
+                "readOnly": true,
+                "title": "GMT Offset",
+                "type": "integer"
+              },
+              "latitude": {
+                "description": "The location latitude.",
+                "title": "Latitude",
+                "type": "number"
+              },
+              "longitude": {
+                "description": "The location longitude.",
+                "title": "Longitude",
+                "type": "number"
+              },
+              "timezone": {
+                "description": "The timezone for the location.",
+                "readOnly": true,
+                "title": "Timezone",
+                "type": "string"
+              }
+            },
+            "title": "Location",
+            "type": "object"
+          },
+          "member_rating": {
+            "description": "Star rating for this member, between 1 and 5.",
+            "readOnly": true,
+            "title": "Member Rating",
+            "type": "integer"
+          },
+          "merge_fields": {
+            "additionalProperties": {
+              "description": "This object's keys are merge tags (like FNAME). It's values are the values to be added to the merge field."
+            },
+            "description": "An individual merge var and value for a member.",
+            "title": "Member Merge Var",
+            "type": "object"
+          },
+          "stats": {
+            "description": "Open and click rates for this subscriber.",
+            "properties": {
+              "avg_click_rate": {
+                "description": "A subscriber's average clickthrough rate.",
+                "readOnly": true,
+                "title": "Average Click Rate",
+                "type": "number"
+              },
+              "avg_open_rate": {
+                "description": "A subscriber's average open rate.",
+                "readOnly": true,
+                "title": "Average Open Rate",
+                "type": "number"
+              }
+            },
+            "readOnly": true,
+            "title": "Subscriber Stats",
+            "type": "object"
+          },
+          "status": {
+            "description": "Subscriber's current status.",
+            "enum": [
+              "subscribed",
+              "unsubscribed",
+              "cleaned",
+              "pending",
+              "transactional"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tags": {
+            "description": "The tags applied to this member.",
+            "items": {
+              "properties": {
+                "id": {
+                  "description": "The tag id.",
+                  "readOnly": true,
+                  "title": "Tag ID",
+                  "type": "integer"
+                },
+                "name": {
+                  "description": "The name of the tag",
+                  "readOnly": true,
+                  "title": "Tag Name",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "readOnly": false,
+            "title": "Tags",
+            "type": "array"
+          },
+          "tags_count": {
+            "description": "The number of tags applied to this member.",
+            "readOnly": true,
+            "title": "Tags Count",
+            "type": "integer"
+          },
+          "timestamp_opt": {
+            "description": "The date and time the subscriber confirmed their opt-in status in ISO 8601 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Opt-in Timestamp",
+            "type": "string"
+          },
+          "timestamp_signup": {
+            "description": "The date and time the subscriber signed up for the list in ISO 8601 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Signup Timestamp",
+            "type": "string"
+          },
+          "unique_email_id": {
+            "description": "An identifier for the address across all of Mailchimp.",
+            "readOnly": true,
+            "title": "Unique Email ID",
+            "type": "string"
+          },
+          "vip": {
+            "description": "[VIP status](https://mailchimp.com/help/designate-and-send-to-vip-contacts/) for subscriber.",
+            "title": "VIP",
+            "type": "boolean"
+          }
+        },
+        "title": "List Members",
+        "type": "object"
+      },
       "FacebookAd": {
         "properties": {
           "canceled_at": {
@@ -7548,307 +7863,6 @@
         },
         "type": "object",
         "title": "FacebookAd"
-      },
-      "ListsPost": {
-        "description": "Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.",
-        "properties": {
-          "_links": {
-            "description": "A list of link types and descriptions for the API schema documents.",
-            "items": {
-              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
-              "properties": {
-                "href": {
-                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
-                  "readOnly": true,
-                  "title": "Href",
-                  "type": "string"
-                },
-                "method": {
-                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
-                  "enum": [
-                    "GET",
-                    "POST",
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                    "OPTIONS",
-                    "HEAD"
-                  ],
-                  "readOnly": true,
-                  "title": "Method",
-                  "type": "string"
-                },
-                "rel": {
-                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
-                  "readOnly": true,
-                  "title": "Rel",
-                  "type": "string"
-                },
-                "schema": {
-                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
-                  "readOnly": true,
-                  "title": "Schema",
-                  "type": "string"
-                },
-                "targetSchema": {
-                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
-                  "readOnly": true,
-                  "title": "Target Schema",
-                  "type": "string"
-                }
-              },
-              "title": "Resource Link",
-              "type": "object"
-            },
-            "readOnly": true,
-            "title": "Links",
-            "type": "array"
-          },
-          "contact_id": {
-            "description": "A unique ID for the contact record.",
-            "readOnly": true,
-            "title": "Contact ID",
-            "type": "string"
-          },
-          "email_address": {
-            "description": "Email address for a subscriber.",
-            "title": "Email Address",
-            "type": "string"
-          },
-          "email_client": {
-            "description": "The list member's email client.",
-            "readOnly": true,
-            "title": "Email Client",
-            "type": "string"
-          },
-          "email_type": {
-            "description": "Type of email this member asked to get ('html' or 'text').",
-            "title": "Email Type",
-            "type": "string"
-          },
-          "id": {
-            "description": "The MD5 hash of the lowercase version of the list member's email address.",
-            "readOnly": true,
-            "title": "Email ID",
-            "type": "string"
-          },
-          "interests": {
-            "additionalProperties": {
-              "description": "Keys are interest IDs, values are booleans that describe whether the list member is in that group or not.",
-              "title": "Interest Value",
-              "type": "boolean"
-            },
-            "description": "The key of this object's properties is the ID of the interest in question.",
-            "title": "Subscriber Interests",
-            "type": "object"
-          },
-          "ip_opt": {
-            "description": "The IP address the subscriber used to confirm their opt-in status.",
-            "readOnly": true,
-            "title": "Opt-in IP",
-            "type": "string"
-          },
-          "ip_signup": {
-            "description": "IP address the subscriber signed up from.",
-            "readOnly": true,
-            "title": "Signup IP",
-            "type": "string"
-          },
-          "language": {
-            "description": "If set/detected, the [subscriber's language](https://mailchimp.com/help/view-and-edit-contact-languages/).",
-            "title": "Language",
-            "type": "string"
-          },
-          "last_changed": {
-            "description": "The date and time the member's info was last changed in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Last Changed Date",
-            "type": "string"
-          },
-          "last_note": {
-            "description": "The most recent Note added about this member.",
-            "properties": {
-              "created_at": {
-                "description": "The date and time the note was created in ISO 8601 format.",
-                "format": "date-time",
-                "readOnly": true,
-                "title": "Created Time",
-                "type": "string"
-              },
-              "created_by": {
-                "description": "The author of the note.",
-                "readOnly": true,
-                "title": "Author",
-                "type": "string"
-              },
-              "note": {
-                "description": "The content of the note.",
-                "readOnly": true,
-                "title": "Note",
-                "type": "string"
-              },
-              "note_id": {
-                "description": "The note id.",
-                "readOnly": true,
-                "title": "Note ID",
-                "type": "integer"
-              }
-            },
-            "readOnly": true,
-            "title": "Notes",
-            "type": "object"
-          },
-          "list_id": {
-            "description": "The list id.",
-            "readOnly": true,
-            "title": "List ID",
-            "type": "string"
-          },
-          "location": {
-            "description": "Subscriber location information.",
-            "properties": {
-              "country_code": {
-                "description": "The unique code for the location country.",
-                "readOnly": true,
-                "title": "Country Code",
-                "type": "string"
-              },
-              "dstoff": {
-                "description": "The offset for timezones where daylight saving time is observed.",
-                "readOnly": true,
-                "title": "DST Offset",
-                "type": "integer"
-              },
-              "gmtoff": {
-                "description": "The time difference in hours from GMT.",
-                "readOnly": true,
-                "title": "GMT Offset",
-                "type": "integer"
-              },
-              "latitude": {
-                "description": "The location latitude.",
-                "title": "Latitude",
-                "type": "number"
-              },
-              "longitude": {
-                "description": "The location longitude.",
-                "title": "Longitude",
-                "type": "number"
-              },
-              "timezone": {
-                "description": "The timezone for the location.",
-                "readOnly": true,
-                "title": "Timezone",
-                "type": "string"
-              }
-            },
-            "title": "Location",
-            "type": "object"
-          },
-          "member_rating": {
-            "description": "Star rating for this member, between 1 and 5.",
-            "readOnly": true,
-            "title": "Member Rating",
-            "type": "integer"
-          },
-          "merge_fields": {
-            "additionalProperties": {
-              "description": "This object's keys are merge tags (like FNAME). It's values are the values to be added to the merge field."
-            },
-            "description": "An individual merge var and value for a member.",
-            "title": "Member Merge Var",
-            "type": "object"
-          },
-          "stats": {
-            "description": "Open and click rates for this subscriber.",
-            "properties": {
-              "avg_click_rate": {
-                "description": "A subscriber's average clickthrough rate.",
-                "readOnly": true,
-                "title": "Average Click Rate",
-                "type": "number"
-              },
-              "avg_open_rate": {
-                "description": "A subscriber's average open rate.",
-                "readOnly": true,
-                "title": "Average Open Rate",
-                "type": "number"
-              }
-            },
-            "readOnly": true,
-            "title": "Subscriber Stats",
-            "type": "object"
-          },
-          "status": {
-            "description": "Subscriber's current status.",
-            "enum": [
-              "subscribed",
-              "unsubscribed",
-              "cleaned",
-              "pending",
-              "transactional"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "tags": {
-            "description": "The tags applied to this member.",
-            "items": {
-              "properties": {
-                "id": {
-                  "description": "The tag id.",
-                  "readOnly": true,
-                  "title": "Tag ID",
-                  "type": "integer"
-                },
-                "name": {
-                  "description": "The name of the tag",
-                  "readOnly": true,
-                  "title": "Tag Name",
-                  "type": "string"
-                }
-              },
-              "type": "object"
-            },
-            "readOnly": false,
-            "title": "Tags",
-            "type": "array"
-          },
-          "tags_count": {
-            "description": "The number of tags applied to this member.",
-            "readOnly": true,
-            "title": "Tags Count",
-            "type": "integer"
-          },
-          "timestamp_opt": {
-            "description": "The date and time the subscriber confirmed their opt-in status in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Opt-in Timestamp",
-            "type": "string"
-          },
-          "timestamp_signup": {
-            "description": "The date and time the subscriber signed up for the list in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Signup Timestamp",
-            "type": "string"
-          },
-          "unique_email_id": {
-            "description": "An identifier for the address across all of Mailchimp.",
-            "readOnly": true,
-            "title": "Unique Email ID",
-            "type": "string"
-          },
-          "vip": {
-            "description": "[VIP status](https://mailchimp.com/help/designate-and-send-to-vip-contacts/) for subscriber.",
-            "title": "VIP",
-            "type": "boolean"
-          }
-        },
-        "title": "List Members",
-        "type": "object"
       },
       "AutomationWorkflow": {
         "description": "A summary of an individual Automation workflow's settings and content.",
