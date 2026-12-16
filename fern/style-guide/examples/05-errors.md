@@ -111,13 +111,3 @@ No humor. Not dry humor, not a light touch, none. This is the one place where Ma
 **Disambiguate neighbors.** 400 versus 422, 401 versus 403, 404 versus 414.
 
 **Never:** apologize, reassure, exclaim, joke, hedge, blame the reader, or justify the limit.
-
----
-
-## A note on the `X-Trigger-Error` header
-
-The current docs mention that developers can test error handling with `X-Trigger-Error` and an error name like `APIKeyMissing`. That's genuinely useful and under-advertised. Every error entry should name its trigger value so readers can reproduce it deliberately:
-
-> Test this error by sending `X-Trigger-Error: APIKeyMissing`.
-
-One line, Tier 4 register, high value.

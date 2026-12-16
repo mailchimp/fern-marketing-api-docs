@@ -1,6 +1,6 @@
 ---
 title: Rate limits and timeouts
-description: Connection limits, throttling, and the 120-second timeout on Marketing API calls.
+description: Connection limits, throttling, the 16 MB request size limit, and the 120-second timeout on Marketing API calls.
 ---
 
 ## The basics
@@ -14,6 +14,12 @@ The Marketing API has a limit of 10 simultaneous connections. The limit is per u
 We recommend that you cache frequently accessed values that do not change often in your application’s data store. This will prevent your application from bumping up against the throttling limitations and will likely provide faster access to that data.
 
 The Batch endpoint enforces an additional limit: a maximum of 500 pending batch webhook events per user. If you submit a new batch request while 500 or more batch webhook events are still outstanding, you will receive a 429 response. For the full error description, see the [Error glossary](/marketing/api-concepts/errors/#error-glossary).
+
+## Request size
+
+The Marketing API accepts request bodies up to 16 MB (16,777,216 bytes). If a request body is larger, you’ll receive a [413 error](/marketing/api-concepts/errors/#error-glossary) and the API won’t process the request.
+
+This limit keeps a single oversized request from consuming resources that all users share. You’re most likely to reach it when you send a large number of operations in a single request to the [Batch endpoint](/marketing/api-concepts/batch-operations). In that case, split the operations across multiple batch requests so that each request body is under 16 MB.
 
 ## Stream timeouts
 

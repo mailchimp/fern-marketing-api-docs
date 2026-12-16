@@ -4,30 +4,30 @@
     {
       "name": "run-bulk-jobs",
       "type": "skill-md",
-      "description": "Use when a Mailchimp Marketing API job is too large for one request—importing or updating thousands of contacts, pulling bulk report data, or any loop that would run for minutes—and you need to pick between the bulk endpoints, poll a batch without becoming a rate-limit problem, and tell a partially failed job from a successful one.",
-      "url": "/.well-known/agent-skills/run-bulk-jobs/SKILL.md",
-      "digest": "sha256:5b74ddb46afad51ed0ee8b1dc1c8091ac9b173eacfcae15f0c61562504cee892"
+      "description": "Use when a Mailchimp Marketing API job is too large for one request (importing or updating thousands of contacts, pulling bulk report data, or any loop that would run for minutes) and you need to pick between the bulk endpoints, poll a batch without becoming a rate-limit problem, and tell a partially failed job from a successful one.",
+      "url": "run-bulk-jobs/SKILL.md",
+      "digest": "sha256:3a5bb009c6e5492a04a8e36c1fd95d4f8a052b9b69c5373993cbd3861a3e00a3"
     },
     {
       "name": "set-consent-correctly",
       "type": "skill-md",
       "description": "Use when adding or updating Mailchimp contacts from a signup form, checkout, CRM sync, or any flow where a person chose whether to receive marketing email or SMS, and you need to record that choice without overwriting consent they already gave.",
-      "url": "/.well-known/agent-skills/set-consent-correctly/SKILL.md",
-      "digest": "sha256:e948e6923c853f47562a0808fbd34b43b93ececffadd82cdd31ce33468d368f9"
+      "url": "set-consent-correctly/SKILL.md",
+      "digest": "sha256:383c0805642d0f07e3c343f8b6d17b21c5114677e508675c21c5876c5ab2107e"
     },
     {
       "name": "set-up-oauth",
       "type": "skill-md",
       "description": "Use when implementing Mailchimp OAuth 2 in an application that connects other people's Mailchimp accounts, including the authorize redirect, the callback and code exchange, and storing access tokens for one or many connected accounts.",
-      "url": "/.well-known/agent-skills/set-up-oauth/SKILL.md",
-      "digest": "sha256:a27e6c245e610389c4b8ad6fc0fb802d4dbea156f024b586f97e1e1d096b753c"
+      "url": "set-up-oauth/SKILL.md",
+      "digest": "sha256:70b9343baa9d1a1a853c955eddf6f1d74009cd4904aed9c8e75e6af7bd86a98b"
     },
     {
       "name": "subscribe-to-webhooks",
       "type": "skill-md",
-      "description": "Use when building a Mailchimp webhook integration—creating a webhook through the API, verifying delivery signatures, or keeping an external database in sync with an audience—and you need the handler to survive duplicate deliveries and avoid echoing your own writes back at yourself.",
-      "url": "/.well-known/agent-skills/subscribe-to-webhooks/SKILL.md",
-      "digest": "sha256:6ecd58edca09d239ce6d51ff5e0b88f6b4942d8d514e94f75e9b2017634f5e54"
+      "description": "Use when building a Mailchimp webhook integration (creating a webhook through the API, verifying delivery signatures, or keeping an external database in sync with an audience) and you need the handler to survive duplicate deliveries and avoid echoing your own writes back at yourself.",
+      "url": "subscribe-to-webhooks/SKILL.md",
+      "digest": "sha256:9f376117a1bddc4d90c99d680694cd2adf531f65850de35568d58b30b3970e31"
     }
   ]
 }
