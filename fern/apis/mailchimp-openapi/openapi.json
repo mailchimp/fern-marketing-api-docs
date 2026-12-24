@@ -3557,11 +3557,46 @@
             "type": "string"
           },
           "timestamp_signup": {
-            "description": "The date and time the subscriber signed up for the list in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Signup Timestamp",
-            "type": "string"
+            "oneOf": [
+              {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
           },
           "unique_email_id": {
             "description": "An identifier for the address across all of Mailchimp.",
@@ -4005,11 +4040,46 @@
                 "type": "integer"
               },
               "campaign_last_sent": {
-                "description": "The date and time the last campaign was sent to this list in ISO 8601 format. This is updated when a campaign is sent to 10 or more recipients.",
-                "format": "date-time",
-                "readOnly": true,
-                "title": "Campaign Last Sent",
-                "type": "string"
+                "oneOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "enum": [
+                      ""
+                    ],
+                    "type": "string"
+                  }
+                ]
               },
               "cleaned_count": {
                 "description": "The number of members cleaned from the list.",
@@ -4030,18 +4100,88 @@
                 "type": "number"
               },
               "last_sub_date": {
-                "description": "The date and time of the last time someone subscribed to this list in ISO 8601 format.",
-                "format": "date-time",
-                "readOnly": true,
-                "title": "Date of Last List Subscribe",
-                "type": "string"
+                "oneOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "enum": [
+                      ""
+                    ],
+                    "type": "string"
+                  }
+                ]
               },
               "last_unsub_date": {
-                "description": "The date and time of the last time someone unsubscribed from this list in ISO 8601 format.",
-                "format": "date-time",
-                "readOnly": true,
-                "title": "Date of Last List Unsubscribe",
-                "type": "string"
+                "oneOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                        "type": "string"
+                      },
+                      {
+                        "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "enum": [
+                      ""
+                    ],
+                    "type": "string"
+                  }
+                ]
               },
               "member_count": {
                 "description": "The number of active members in the list.",
@@ -7521,11 +7661,46 @@
             "type": "string"
           },
           "timestamp_signup": {
-            "description": "The date and time the subscriber signed up for the list in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Signup Timestamp",
-            "type": "string"
+            "oneOf": [
+              {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
           },
           "unique_email_id": {
             "description": "An identifier for the address across all of Mailchimp.",
@@ -10611,6 +10786,358 @@
         "title": "Member Notes",
         "type": "object"
       },
+      "ListsSegmentsMembers": {
+        "description": "Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.",
+        "properties": {
+          "_links": {
+            "description": "A list of link types and descriptions for the API schema documents.",
+            "items": {
+              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
+              "properties": {
+                "href": {
+                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
+                  "readOnly": true,
+                  "title": "Href",
+                  "type": "string"
+                },
+                "method": {
+                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
+                  "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS",
+                    "HEAD"
+                  ],
+                  "readOnly": true,
+                  "title": "Method",
+                  "type": "string"
+                },
+                "rel": {
+                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
+                  "readOnly": true,
+                  "title": "Rel",
+                  "type": "string"
+                },
+                "schema": {
+                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
+                  "readOnly": true,
+                  "title": "Schema",
+                  "type": "string"
+                },
+                "targetSchema": {
+                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
+                  "readOnly": true,
+                  "title": "Target Schema",
+                  "type": "string"
+                }
+              },
+              "title": "Resource Link",
+              "type": "object"
+            },
+            "readOnly": true,
+            "title": "Links",
+            "type": "array"
+          },
+          "email_address": {
+            "description": "Email address for a subscriber.",
+            "readOnly": true,
+            "title": "Email Address",
+            "type": "string"
+          },
+          "email_client": {
+            "description": "The list member's email client.",
+            "readOnly": true,
+            "title": "Email Client",
+            "type": "string"
+          },
+          "email_type": {
+            "description": "Type of email this member asked to get ('html' or 'text').",
+            "title": "Email Type",
+            "type": "string"
+          },
+          "full_name": {
+            "description": "The contact's full name.",
+            "readOnly": true,
+            "title": "Full Name",
+            "type": "string"
+          },
+          "id": {
+            "description": "The MD5 hash of the lowercase version of the list member's email address.",
+            "readOnly": true,
+            "title": "Email ID",
+            "type": "string"
+          },
+          "interests": {
+            "additionalProperties": {
+              "description": "Keys are interest IDs, values are booleans that describe whether the list member is in that group or not.",
+              "title": "Interest Value",
+              "type": "boolean"
+            },
+            "description": "The key of this object's properties is the ID of the interest in question.",
+            "title": "Subscriber Interests",
+            "type": "object"
+          },
+          "ip_opt": {
+            "description": "The IP address the subscriber used to confirm their opt-in status.",
+            "readOnly": true,
+            "title": "Opt-in IP",
+            "type": "string"
+          },
+          "ip_signup": {
+            "description": "IP address the subscriber signed up from.",
+            "readOnly": true,
+            "title": "Signup IP",
+            "type": "string"
+          },
+          "language": {
+            "description": "If set/detected, the [subscriber's language](https://mailchimp.com/help/view-and-edit-contact-languages/).",
+            "title": "Language",
+            "type": "string"
+          },
+          "last_changed": {
+            "description": "The date and time the member's info was last changed in ISO 8601 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Last Changed Date",
+            "type": "string"
+          },
+          "last_note": {
+            "description": "The most recent Note added about this member.",
+            "properties": {
+              "created_at": {
+                "description": "The date and time the note was created in ISO 8601 format.",
+                "format": "date-time",
+                "readOnly": true,
+                "title": "Created Time",
+                "type": "string"
+              },
+              "created_by": {
+                "description": "The author of the note.",
+                "readOnly": true,
+                "title": "Author",
+                "type": "string"
+              },
+              "note": {
+                "description": "The content of the note.",
+                "readOnly": true,
+                "title": "Note",
+                "type": "string"
+              },
+              "note_id": {
+                "description": "The note id.",
+                "readOnly": true,
+                "title": "Note ID",
+                "type": "integer"
+              }
+            },
+            "readOnly": true,
+            "title": "Notes",
+            "type": "object"
+          },
+          "list_id": {
+            "description": "The list id.",
+            "readOnly": true,
+            "title": "List ID",
+            "type": "string"
+          },
+          "location": {
+            "description": "Subscriber location information.",
+            "properties": {
+              "country_code": {
+                "description": "The unique code for the location country.",
+                "readOnly": true,
+                "title": "Country Code",
+                "type": "string"
+              },
+              "dstoff": {
+                "description": "The offset for timezones where daylight saving time is observed.",
+                "readOnly": true,
+                "title": "DST Offset",
+                "type": "integer"
+              },
+              "gmtoff": {
+                "description": "The time difference in hours from GMT.",
+                "readOnly": true,
+                "title": "GMT Offset",
+                "type": "integer"
+              },
+              "latitude": {
+                "description": "The location latitude.",
+                "title": "Latitude",
+                "type": "number"
+              },
+              "longitude": {
+                "description": "The location longitude.",
+                "title": "Longitude",
+                "type": "number"
+              },
+              "timezone": {
+                "description": "The timezone for the location.",
+                "readOnly": true,
+                "title": "Timezone",
+                "type": "string"
+              }
+            },
+            "title": "Location",
+            "type": "object"
+          },
+          "member_rating": {
+            "description": "Star rating for this member, between 1 and 5.",
+            "readOnly": true,
+            "title": "Member Rating",
+            "type": "integer"
+          },
+          "merge_fields": {
+            "additionalProperties": {
+              "description": "This object's keys are merge tags (like FNAME). It's values are the values to be added to the merge field.",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "addr1",
+                    "city",
+                    "state",
+                    "zip"
+                  ],
+                  "properties": {
+                    "addr1": {
+                      "type": "string"
+                    },
+                    "addr2": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "zip": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "description": "A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.",
+            "title": "Merge Fields",
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "description": "Open and click rates for this subscriber.",
+            "properties": {
+              "avg_click_rate": {
+                "description": "A subscriber's average clickthrough rate.",
+                "readOnly": true,
+                "title": "Average Click Rate",
+                "type": "number"
+              },
+              "avg_open_rate": {
+                "description": "A subscriber's average open rate.",
+                "readOnly": true,
+                "title": "Average Open Rate",
+                "type": "number"
+              }
+            },
+            "readOnly": true,
+            "title": "Subscriber Stats",
+            "type": "object"
+          },
+          "status": {
+            "description": "Subscriber's current status.",
+            "enum": [
+              "subscribed",
+              "unsubscribed",
+              "cleaned",
+              "pending",
+              "transactional"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "timestamp_opt": {
+            "description": "The date and time the subscriber confirmed their opt-in status in ISO 8601 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Opt-in Timestamp",
+            "type": "string"
+          },
+          "timestamp_signup": {
+            "oneOf": [
+              {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?[+-]\\d{4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} [A-Z][A-Z0-9+\\-]{1,4}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^\\d{1,2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (AM|PM)$",
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "unique_email_id": {
+            "description": "An identifier for the address across all of Mailchimp.",
+            "readOnly": true,
+            "title": "Unique Email ID",
+            "type": "string"
+          },
+          "vip": {
+            "description": "[VIP status](https://mailchimp.com/help/designate-and-send-to-vip-contacts/) for subscriber.",
+            "title": "VIP",
+            "type": "boolean"
+          }
+        },
+        "title": "List Members",
+        "type": "object"
+      },
       "EcommerceStoresOrdersPost": {
         "description": "Information about a specific product.",
         "properties": {
@@ -10990,323 +11517,6 @@
           }
         },
         "title": "Interest",
-        "type": "object"
-      },
-      "ListsSegmentsMembers": {
-        "description": "Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.",
-        "properties": {
-          "_links": {
-            "description": "A list of link types and descriptions for the API schema documents.",
-            "items": {
-              "description": "This object represents a link from the resource where it is found to another resource or action that may be performed.",
-              "properties": {
-                "href": {
-                  "description": "This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.",
-                  "readOnly": true,
-                  "title": "Href",
-                  "type": "string"
-                },
-                "method": {
-                  "description": "The HTTP method that should be used when accessing the URL defined in 'href'.",
-                  "enum": [
-                    "GET",
-                    "POST",
-                    "PUT",
-                    "PATCH",
-                    "DELETE",
-                    "OPTIONS",
-                    "HEAD"
-                  ],
-                  "readOnly": true,
-                  "title": "Method",
-                  "type": "string"
-                },
-                "rel": {
-                  "description": "As with an HTML 'rel' attribute, this describes the type of link.",
-                  "readOnly": true,
-                  "title": "Rel",
-                  "type": "string"
-                },
-                "schema": {
-                  "description": "For HTTP methods that can receive bodies (POST and PUT), this is a URL representing the schema that the body should conform to.",
-                  "readOnly": true,
-                  "title": "Schema",
-                  "type": "string"
-                },
-                "targetSchema": {
-                  "description": "For GETs, this is a URL representing the schema that the response should conform to.",
-                  "readOnly": true,
-                  "title": "Target Schema",
-                  "type": "string"
-                }
-              },
-              "title": "Resource Link",
-              "type": "object"
-            },
-            "readOnly": true,
-            "title": "Links",
-            "type": "array"
-          },
-          "email_address": {
-            "description": "Email address for a subscriber.",
-            "readOnly": true,
-            "title": "Email Address",
-            "type": "string"
-          },
-          "email_client": {
-            "description": "The list member's email client.",
-            "readOnly": true,
-            "title": "Email Client",
-            "type": "string"
-          },
-          "email_type": {
-            "description": "Type of email this member asked to get ('html' or 'text').",
-            "title": "Email Type",
-            "type": "string"
-          },
-          "full_name": {
-            "description": "The contact's full name.",
-            "readOnly": true,
-            "title": "Full Name",
-            "type": "string"
-          },
-          "id": {
-            "description": "The MD5 hash of the lowercase version of the list member's email address.",
-            "readOnly": true,
-            "title": "Email ID",
-            "type": "string"
-          },
-          "interests": {
-            "additionalProperties": {
-              "description": "Keys are interest IDs, values are booleans that describe whether the list member is in that group or not.",
-              "title": "Interest Value",
-              "type": "boolean"
-            },
-            "description": "The key of this object's properties is the ID of the interest in question.",
-            "title": "Subscriber Interests",
-            "type": "object"
-          },
-          "ip_opt": {
-            "description": "The IP address the subscriber used to confirm their opt-in status.",
-            "readOnly": true,
-            "title": "Opt-in IP",
-            "type": "string"
-          },
-          "ip_signup": {
-            "description": "IP address the subscriber signed up from.",
-            "readOnly": true,
-            "title": "Signup IP",
-            "type": "string"
-          },
-          "language": {
-            "description": "If set/detected, the [subscriber's language](https://mailchimp.com/help/view-and-edit-contact-languages/).",
-            "title": "Language",
-            "type": "string"
-          },
-          "last_changed": {
-            "description": "The date and time the member's info was last changed in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Last Changed Date",
-            "type": "string"
-          },
-          "last_note": {
-            "description": "The most recent Note added about this member.",
-            "properties": {
-              "created_at": {
-                "description": "The date and time the note was created in ISO 8601 format.",
-                "format": "date-time",
-                "readOnly": true,
-                "title": "Created Time",
-                "type": "string"
-              },
-              "created_by": {
-                "description": "The author of the note.",
-                "readOnly": true,
-                "title": "Author",
-                "type": "string"
-              },
-              "note": {
-                "description": "The content of the note.",
-                "readOnly": true,
-                "title": "Note",
-                "type": "string"
-              },
-              "note_id": {
-                "description": "The note id.",
-                "readOnly": true,
-                "title": "Note ID",
-                "type": "integer"
-              }
-            },
-            "readOnly": true,
-            "title": "Notes",
-            "type": "object"
-          },
-          "list_id": {
-            "description": "The list id.",
-            "readOnly": true,
-            "title": "List ID",
-            "type": "string"
-          },
-          "location": {
-            "description": "Subscriber location information.",
-            "properties": {
-              "country_code": {
-                "description": "The unique code for the location country.",
-                "readOnly": true,
-                "title": "Country Code",
-                "type": "string"
-              },
-              "dstoff": {
-                "description": "The offset for timezones where daylight saving time is observed.",
-                "readOnly": true,
-                "title": "DST Offset",
-                "type": "integer"
-              },
-              "gmtoff": {
-                "description": "The time difference in hours from GMT.",
-                "readOnly": true,
-                "title": "GMT Offset",
-                "type": "integer"
-              },
-              "latitude": {
-                "description": "The location latitude.",
-                "title": "Latitude",
-                "type": "number"
-              },
-              "longitude": {
-                "description": "The location longitude.",
-                "title": "Longitude",
-                "type": "number"
-              },
-              "timezone": {
-                "description": "The timezone for the location.",
-                "readOnly": true,
-                "title": "Timezone",
-                "type": "string"
-              }
-            },
-            "title": "Location",
-            "type": "object"
-          },
-          "member_rating": {
-            "description": "Star rating for this member, between 1 and 5.",
-            "readOnly": true,
-            "title": "Member Rating",
-            "type": "integer"
-          },
-          "merge_fields": {
-            "additionalProperties": {
-              "description": "This object's keys are merge tags (like FNAME). It's values are the values to be added to the merge field.",
-              "oneOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "addr1",
-                    "city",
-                    "state",
-                    "zip"
-                  ],
-                  "properties": {
-                    "addr1": {
-                      "type": "string"
-                    },
-                    "addr2": {
-                      "type": "string"
-                    },
-                    "city": {
-                      "type": "string"
-                    },
-                    "state": {
-                      "type": "string"
-                    },
-                    "zip": {
-                      "type": "string"
-                    },
-                    "country": {
-                      "type": "string"
-                    }
-                  }
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "number"
-                }
-              ]
-            },
-            "description": "A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.",
-            "title": "Merge Fields",
-            "oneOf": [
-              {
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "stats": {
-            "description": "Open and click rates for this subscriber.",
-            "properties": {
-              "avg_click_rate": {
-                "description": "A subscriber's average clickthrough rate.",
-                "readOnly": true,
-                "title": "Average Click Rate",
-                "type": "number"
-              },
-              "avg_open_rate": {
-                "description": "A subscriber's average open rate.",
-                "readOnly": true,
-                "title": "Average Open Rate",
-                "type": "number"
-              }
-            },
-            "readOnly": true,
-            "title": "Subscriber Stats",
-            "type": "object"
-          },
-          "status": {
-            "description": "Subscriber's current status.",
-            "enum": [
-              "subscribed",
-              "unsubscribed",
-              "cleaned",
-              "pending",
-              "transactional"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "timestamp_opt": {
-            "description": "The date and time the subscriber confirmed their opt-in status in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Opt-in Timestamp",
-            "type": "string"
-          },
-          "timestamp_signup": {
-            "description": "The date and time the subscriber signed up for the list in ISO 8601 format.",
-            "format": "date-time",
-            "readOnly": true,
-            "title": "Signup Timestamp",
-            "type": "string"
-          },
-          "unique_email_id": {
-            "description": "An identifier for the address across all of Mailchimp.",
-            "readOnly": true,
-            "title": "Unique Email ID",
-            "type": "string"
-          },
-          "vip": {
-            "description": "[VIP status](https://mailchimp.com/help/designate-and-send-to-vip-contacts/) for subscriber.",
-            "title": "VIP",
-            "type": "boolean"
-          }
-        },
-        "title": "List Members",
         "type": "object"
       },
       "CampaignTrackingOptions": {
